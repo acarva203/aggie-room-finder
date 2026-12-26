@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 180">
+<circle cx="320" cy="116" r="82" fill="#ffc94d"/>
+<path fill="#345878" d="M0 180Q27 126 86 155Q95 90 130 116Q140 70 153 116Q179 95 189 150Q227 119 255 150Q267 87 309 143Q338 103 365 148Q387 83 412 126Q444 79 461 141L490 146V180"/>
+<g fill="none" stroke="#91acbe" stroke-width="1.5" stroke-linejoin="round">
+<path d="M78 66h93m-60-8h90m180 18h86m-52-9h57M196 31l8 4 7-6m-44 12 8 4 7-6"/>
+<g stroke="#142f4b" stroke-width="4"><path d="M298 73l-12 107m55-107 12 107M294 109h51l-56 55h62l-57-55 47-36m-43 0 47 36"/></g>
+<path fill="#193a59" stroke="#132f4a" d="M279 33l41-14 41 14v31q-41 47-82 0Z"/>
+<path d="M279 34h82M277 62h86M320 19V6"/>
+<text x="320" y="53" font-family="Arial,sans-serif" fill="white" stroke="none" font-size="12" text-anchor="middle" font-weight="bold">UC DAVIS</text>
+<path fill="#112e4b" d="M52 180v-41l57-19 61 19v41m-97-1v-32h76v32m17 1v-64l95-18v82m-95-50 95-14m-95 32 95-10m-95 30 95-7M362 180v-51h93v51m-104-50 58-24 58 24Z"/>
+<path d="M91 147v32m19-32v32m19-32v32m57-65v65m22-69v69m22-74v74m18-77v77m130-48v47m19-47v47m20-47v47m20-47v47"/>
+</g></svg>

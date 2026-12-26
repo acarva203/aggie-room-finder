@@ -1,0 +1,17 @@
+# Open Seat
+
+Standalone classroom search for UC Davis. Run with Python 3.12 installed.
+
+    cd roomfinder
+    python server.py
+
+Open http://127.0.0.1:8000 in a browser. Use PORT to change the port. This is a local development server. No Vercel app, account, API key or database is needed.
+
+Choose one or several buildings, a date and a time range, then check availability. No building selection searches all supported buildings. Search text narrows the checkbox list. Checkboxes filter the rooms. Changing the date or time returns to the directory until you check again.
+
+## Data
+
+- The [Registrar](https://registrar.ucdavis.edu/faculty-staff/classroom/ga) provides room names, capacity, seating and official links. With curl installed, to refresh public/rooms.json, install beautifulsoup4 and run python catalog.py from this folder. Check the building code mapping against the CES form when adding buildings.
+- [CES single date search](https://ces.ucdavis.edu/search-single) provides schedules. The Python server submits the public form per building, with at most three concurrent requests and five minutes of in-memory caching. Times are Pacific, starting at 5 AM, in 15-minute increments. Every slot from start up to but excluding end must be marked white. Access and actual occupancy are not guaranteed.
+- Rooms without a match are excluded from availability and counted separately. Cruess Hall, Edwards Family Athletics Center and Shields lack a mapped CES building. TLC 1211 was also absent from the tested schedule. Coverage can change by date. This relies on public HTML, so changes to the CES grid may require parser updates.
+- Run python -m unittest to check parser behavior with synthetic data. No network required for unit tests.

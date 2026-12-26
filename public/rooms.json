@@ -1,0 +1,1194 @@
+[
+ {
+  "building": "Bainer Hall",
+  "number": "1060",
+  "seats": 45,
+  "seat": "Movable",
+  "code": "BAINER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1060"
+ },
+ {
+  "building": "Bainer Hall",
+  "number": "1128",
+  "seats": 30,
+  "seat": "Movable",
+  "code": "BAINER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1128"
+ },
+ {
+  "building": "Bainer Hall",
+  "number": "1130",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "BAINER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1130"
+ },
+ {
+  "building": "Bainer Hall",
+  "number": "1132",
+  "seats": 48,
+  "seat": "Movable",
+  "code": "BAINER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1132"
+ },
+ {
+  "building": "Bainer Hall",
+  "number": "1134",
+  "seats": 32,
+  "seat": "Movable",
+  "code": "BAINER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1134"
+ },
+ {
+  "building": "California Hall",
+  "number": "1100",
+  "seats": 579,
+  "seat": "Fixed",
+  "code": "CALIFO",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/california-1100"
+ },
+ {
+  "building": "Chemistry",
+  "number": "179",
+  "seats": 134,
+  "seat": "Fixed",
+  "code": "CHEMIS",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/chemistry-179"
+ },
+ {
+  "building": "Cruess Hall",
+  "number": "107",
+  "seats": 50,
+  "seat": "Movable",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-107"
+ },
+ {
+  "building": "Cruess Hall",
+  "number": "1002",
+  "seats": 212,
+  "seat": "Fixed",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-1002"
+ },
+ {
+  "building": "Cruess Hall",
+  "number": "1003",
+  "seats": 88,
+  "seat": "Fixed",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-1003"
+ },
+ {
+  "building": "Edwards Family Athletics Center",
+  "number": "1010",
+  "seats": 142,
+  "seat": "Fixed",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1010"
+ },
+ {
+  "building": "Edwards Family Athletics Center",
+  "number": "1011",
+  "seats": 18,
+  "seat": "Movable",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1011"
+ },
+ {
+  "building": "Edwards Family Athletics Center",
+  "number": "1012",
+  "seats": 18,
+  "seat": "Movable",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1012"
+ },
+ {
+  "building": "Edwards Family Athletics Center",
+  "number": "2014",
+  "seats": 25,
+  "seat": "Movable",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-2014"
+ },
+ {
+  "building": "Edwards Family Athletics Center",
+  "number": "2016",
+  "seats": 25,
+  "seat": "Movable",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-2016"
+ },
+ {
+  "building": "Everson Hall",
+  "number": "176",
+  "seats": 192,
+  "seat": "Fixed",
+  "code": "EVERSO",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/everson-176"
+ },
+ {
+  "building": "Giedt Hall",
+  "number": "1001",
+  "seats": 278,
+  "seat": "Fixed",
+  "code": "GIEDT",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1001"
+ },
+ {
+  "building": "Giedt Hall",
+  "number": "1002",
+  "seats": 185,
+  "seat": "Fixed",
+  "code": "GIEDT",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1002"
+ },
+ {
+  "building": "Giedt Hall",
+  "number": "1003",
+  "seats": 173,
+  "seat": "Fixed",
+  "code": "GIEDT",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1003"
+ },
+ {
+  "building": "Giedt Hall",
+  "number": "1006",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "GIEDT",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1006"
+ },
+ {
+  "building": "Giedt Hall",
+  "number": "1007",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "GIEDT",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1007"
+ },
+ {
+  "building": "Grove",
+  "number": "1283",
+  "seats": 30,
+  "seat": "Movable",
+  "code": "SURG3",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/grove-1283"
+ },
+ {
+  "building": "Grove",
+  "number": "1309",
+  "seats": 138,
+  "seat": "Fixed",
+  "code": "SURG3",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/grove-1309"
+ },
+ {
+  "building": "Hart Hall",
+  "number": "1106",
+  "seats": 16,
+  "seat": "Movable",
+  "code": "HART",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1106"
+ },
+ {
+  "building": "Hart Hall",
+  "number": "1116",
+  "seats": 30,
+  "seat": "Movable",
+  "code": "HART",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1116"
+ },
+ {
+  "building": "Hart Hall",
+  "number": "1120",
+  "seats": 34,
+  "seat": "Movable",
+  "code": "HART",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1120"
+ },
+ {
+  "building": "Hart Hall",
+  "number": "1128",
+  "seats": 34,
+  "seat": "Movable",
+  "code": "HART",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1128"
+ },
+ {
+  "building": "Hart Hall",
+  "number": "1130",
+  "seats": 59,
+  "seat": "Fixed",
+  "code": "HART",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1130"
+ },
+ {
+  "building": "Hart Hall",
+  "number": "1150",
+  "seats": 79,
+  "seat": "Fixed",
+  "code": "HART",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1150"
+ },
+ {
+  "building": "Hart Hall",
+  "number": "1316",
+  "seats": 50,
+  "seat": "Movable",
+  "code": "HART",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1316"
+ },
+ {
+  "building": "Heitman",
+  "number": "1022",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "HEITM",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/heitman-1022"
+ },
+ {
+  "building": "Hickey Gym",
+  "number": "290",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "HICKEY",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hickey-290"
+ },
+ {
+  "building": "Hoagland",
+  "number": "108",
+  "seats": 43,
+  "seat": "Movable",
+  "code": "HOAGLA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-108"
+ },
+ {
+  "building": "Hoagland",
+  "number": "113",
+  "seats": 51,
+  "seat": "Movable",
+  "code": "HOAGLA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-113"
+ },
+ {
+  "building": "Hoagland",
+  "number": "168",
+  "seats": 63,
+  "seat": "Movable",
+  "code": "HOAGLA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-168"
+ },
+ {
+  "building": "Hunt Hall",
+  "number": "100",
+  "seats": 195,
+  "seat": "Fixed",
+  "code": "HUNT",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hunt-100"
+ },
+ {
+  "building": "Hunt Hall",
+  "number": "110",
+  "seats": 29,
+  "seat": "Movable",
+  "code": "HUNT",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hunt-110"
+ },
+ {
+  "building": "Hutchison Hall",
+  "number": "102",
+  "seats": 37,
+  "seat": "Movable",
+  "code": "HUTCHI",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hutchison-102"
+ },
+ {
+  "building": "Hutchison Hall",
+  "number": "115",
+  "seats": 80,
+  "seat": "Fixed",
+  "code": "HUTCHI",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hutchison-115"
+ },
+ {
+  "building": "Kerr Hall",
+  "number": "293",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "KERR",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/kerr-293"
+ },
+ {
+  "building": "Khaira Lecture Hall",
+  "number": "123",
+  "seats": 511,
+  "seat": "Fixed",
+  "code": "KHAIRA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/khaira -123"
+ },
+ {
+  "building": "Kleiber Hall",
+  "number": "3",
+  "seats": 242,
+  "seat": "Fixed",
+  "code": "KLEIBE",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/kleiber-3"
+ },
+ {
+  "building": "Medsci C",
+  "number": "180",
+  "seats": 207,
+  "seat": "Movable",
+  "code": "MEDSCC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/medsci-c-180"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "6",
+  "seats": 127,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-6"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "101",
+  "seats": 36,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-101"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "105",
+  "seats": 36,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-105"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "106",
+  "seats": 74,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-106"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "109",
+  "seats": 15,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-109"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "117",
+  "seats": 20,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-117"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "118",
+  "seats": 77,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-118"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "125",
+  "seats": 32,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-125"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "141",
+  "seats": 32,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-141"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "144",
+  "seats": 15,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-144"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "146",
+  "seats": 77,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-146"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "147",
+  "seats": 54,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-147"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "151",
+  "seats": 20,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-151"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "158",
+  "seats": 74,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-158"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "159",
+  "seats": 20,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-159"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "163",
+  "seats": 36,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-163"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "167",
+  "seats": 32,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-167"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "205",
+  "seats": 54,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-205"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "206",
+  "seats": 127,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-206"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "207",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-207"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "217",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-217"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "223",
+  "seats": 56,
+  "seat": "Fixed",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-223"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "227",
+  "seats": 32,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-227"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "244",
+  "seats": 20,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-244"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "250",
+  "seats": 80,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-250"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "251",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-251"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "261",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-261"
+ },
+ {
+  "building": "Olson Hall",
+  "number": "267",
+  "seats": 34,
+  "seat": "Movable",
+  "code": "OLSON",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-267"
+ },
+ {
+  "building": "Physics",
+  "number": "130",
+  "seats": 49,
+  "seat": "Movable",
+  "code": "PHYSIC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-130"
+ },
+ {
+  "building": "Physics",
+  "number": "140",
+  "seats": 41,
+  "seat": "Movable",
+  "code": "PHYSIC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-140"
+ },
+ {
+  "building": "Physics",
+  "number": "148",
+  "seats": 45,
+  "seat": "Movable",
+  "code": "PHYSIC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-148"
+ },
+ {
+  "building": "Robbins Hall",
+  "number": "146",
+  "seats": 25,
+  "seat": "Movable",
+  "code": "ROBBIN",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/robbins-146"
+ },
+ {
+  "building": "Rock Hall",
+  "number": "194",
+  "seats": 416,
+  "seat": "Fixed",
+  "code": "ROCK",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/rock-194"
+ },
+ {
+  "building": "Roessler Hall",
+  "number": "55",
+  "seats": 85,
+  "seat": "Fixed",
+  "code": "ROESSL",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/roessler-55"
+ },
+ {
+  "building": "Roessler Hall",
+  "number": "66",
+  "seats": 186,
+  "seat": "Fixed",
+  "code": "ROESSL",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/roessler-66"
+ },
+ {
+  "building": "Shields",
+  "number": "167",
+  "seats": 92,
+  "seat": "Movable",
+  "code": null,
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/shields-167"
+ },
+ {
+  "building": "Social Sciences & Humanities",
+  "number": "70",
+  "seats": 20,
+  "seat": "Movable",
+  "code": "SOCSCI",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-70"
+ },
+ {
+  "building": "Social Sciences & Humanities",
+  "number": "80",
+  "seats": 35,
+  "seat": "Movable",
+  "code": "SOCSCI",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-80"
+ },
+ {
+  "building": "Social Sciences & Humanities",
+  "number": "90",
+  "seats": 39,
+  "seat": "Movable",
+  "code": "SOCSCI",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-90"
+ },
+ {
+  "building": "Social Sciences & Humanities",
+  "number": "1100",
+  "seats": 369,
+  "seat": "Fixed",
+  "code": "SOCSCI",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-1100"
+ },
+ {
+  "building": "Storer Hall",
+  "number": "1322",
+  "seats": 150,
+  "seat": "Fixed",
+  "code": "STORER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1322"
+ },
+ {
+  "building": "Storer Hall",
+  "number": "1342",
+  "seats": 32,
+  "seat": "Movable",
+  "code": "STORER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1342"
+ },
+ {
+  "building": "Storer Hall",
+  "number": "1344",
+  "seats": 43,
+  "seat": "Movable",
+  "code": "STORER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1344"
+ },
+ {
+  "building": "TLC",
+  "number": "1010",
+  "seats": 175,
+  "seat": "Fixed",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1010"
+ },
+ {
+  "building": "TLC",
+  "number": "1020",
+  "seats": 426,
+  "seat": "Fixed",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1020"
+ },
+ {
+  "building": "TLC",
+  "number": "1211",
+  "seats": 59,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1211"
+ },
+ {
+  "building": "TLC",
+  "number": "1212",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1212"
+ },
+ {
+  "building": "TLC",
+  "number": "1214",
+  "seats": 72,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1214"
+ },
+ {
+  "building": "TLC",
+  "number": "1215",
+  "seats": 120,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1215"
+ },
+ {
+  "building": "TLC",
+  "number": "1218",
+  "seats": 72,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1218"
+ },
+ {
+  "building": "TLC",
+  "number": "2000E",
+  "seats": 12,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2000E"
+ },
+ {
+  "building": "TLC",
+  "number": "2010",
+  "seats": 175,
+  "seat": "Fixed",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2010"
+ },
+ {
+  "building": "TLC",
+  "number": "2215",
+  "seats": 124,
+  "seat": "Fixed",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/TLC-2215"
+ },
+ {
+  "building": "TLC",
+  "number": "2218",
+  "seats": 72,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2218"
+ },
+ {
+  "building": "TLC",
+  "number": "3210",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3210"
+ },
+ {
+  "building": "TLC",
+  "number": "3211",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3211"
+ },
+ {
+  "building": "TLC",
+  "number": "3212",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3212"
+ },
+ {
+  "building": "TLC",
+  "number": "3213",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3213"
+ },
+ {
+  "building": "TLC",
+  "number": "3214",
+  "seats": 72,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3214"
+ },
+ {
+  "building": "TLC",
+  "number": "3215",
+  "seats": 120,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3215"
+ },
+ {
+  "building": "TLC",
+  "number": "3218",
+  "seats": 72,
+  "seat": "Movable",
+  "code": "TLC",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3218"
+ },
+ {
+  "building": "Veihmeyer Hall",
+  "number": "116",
+  "seats": 34,
+  "seat": "Fixed",
+  "code": "VEIHME",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/veihmeyer-116"
+ },
+ {
+  "building": "Veihmeyer Hall",
+  "number": "212",
+  "seats": 95,
+  "seat": "Fixed",
+  "code": "VEIHME",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/veihmeyer-212"
+ },
+ {
+  "building": "Walker Hall",
+  "number": "1310",
+  "seats": 194,
+  "seat": "Fixed",
+  "code": "WALKER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1310"
+ },
+ {
+  "building": "Walker Hall",
+  "number": "1320",
+  "seats": 72,
+  "seat": "Movable",
+  "code": "WALKER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1320"
+ },
+ {
+  "building": "Walker Hall",
+  "number": "1330",
+  "seats": 99,
+  "seat": "Movable",
+  "code": "WALKER",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1330"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "1",
+  "seats": 35,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-1"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "2",
+  "seats": 199,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-2"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "3",
+  "seats": 35,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-3"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "5",
+  "seats": 35,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-5"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "6",
+  "seats": 105,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-6"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "7",
+  "seats": 35,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-7"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "25",
+  "seats": 36,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-25"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "26",
+  "seats": 105,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-26"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "27",
+  "seats": 28,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-27"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "101",
+  "seats": 25,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-101"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "103",
+  "seats": 25,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-103"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "105",
+  "seats": 25,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-105"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "106",
+  "seats": 128,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-106"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "107",
+  "seats": 25,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-107"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "109",
+  "seats": 35,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-109"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "115",
+  "seats": 56,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-115"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "119",
+  "seats": 82,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-119"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "123",
+  "seats": 29,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-123"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "126",
+  "seats": 128,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-126"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "127",
+  "seats": 29,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-127"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "129",
+  "seats": 23,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-129"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "201",
+  "seats": 40,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-201"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "202",
+  "seats": 87,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-202"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "203",
+  "seats": 27,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-203"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "205",
+  "seats": 35,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-205"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "207",
+  "seats": 41,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-207"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "212",
+  "seats": 70,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-212"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "216",
+  "seats": 102,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-216"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "226",
+  "seats": 102,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-226"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "229",
+  "seats": 34,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-229"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "230",
+  "seats": 80,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-230"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "233",
+  "seats": 32,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-233"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "234",
+  "seats": 104,
+  "seat": "Fixed",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-234"
+ },
+ {
+  "building": "Wellman Hall",
+  "number": "235",
+  "seats": 24,
+  "seat": "Movable",
+  "code": "WELLMA",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-235"
+ },
+ {
+  "building": "Wickson Hall",
+  "number": "1020",
+  "seats": 46,
+  "seat": "Movable",
+  "code": "WICKSO",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wickson-1020"
+ },
+ {
+  "building": "Wickson Hall",
+  "number": "1038",
+  "seats": 36,
+  "seat": "Movable",
+  "code": "WICKSO",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wickson-1038"
+ },
+ {
+  "building": "Young Hall",
+  "number": "184",
+  "seats": 76,
+  "seat": "Fixed",
+  "code": "YOUNG",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-184"
+ },
+ {
+  "building": "Young Hall",
+  "number": "192",
+  "seats": 33,
+  "seat": "Movable",
+  "code": "YOUNG",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-192"
+ },
+ {
+  "building": "Young Hall",
+  "number": "194",
+  "seats": 108,
+  "seat": "Fixed",
+  "code": "YOUNG",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-194"
+ },
+ {
+  "building": "Young Hall",
+  "number": "198",
+  "seats": 290,
+  "seat": "Fixed",
+  "code": "YOUNG",
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-198"
+ }
+]

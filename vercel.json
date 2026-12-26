@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/schedule.py": {"includeFiles": "public/rooms.json", "maxDuration": 30}
+  }
+}

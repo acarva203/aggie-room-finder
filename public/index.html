@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Seat · UC Davis classrooms</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap">
+<nav><strong><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffcc53" stroke-width="3"><path d="M4 28V5h15v23M19 5l8 4v19H2M14 16v3"/></svg>Open Seat</strong><span>UC DAVIS</span><a href="https://ces.ucdavis.edu/search-single" target="_blank" rel="noopener">Campus schedule</a></nav>
+<h1>Find a classroom</h1><p>Check when rooms are free across UC Davis.</p>
+<form id="search">
+<label>Date<input type="date" id="day" required></label>
+<label>Start<select id="start"></select></label>
+<label>End<select id="end"></select></label>
+<button id="go">Check availability <span>→</span></button>
+</form></div></header>
+<main class="wrap">
+<aside>
+<div class="line"><h2>Filters</h2><button id="reset">Reset all</button></div>
+<label for="min">Minimum seats</label><input type="number" min="1" id="min" placeholder="Any capacity">
+<label for="seat">Seating</label><select id="seat"><option value="">Any seating</option><option>Fixed</option><option>Movable</option></select>
+<div class="line"><label for="query">Buildings</label><button id="clear">Clear</button></div>
+<input type="search" id="query" placeholder="Search buildings">
+<div id="buildings"></div>
+</aside>
+<section>
+<div class="line title"><h2 id="heading">Classroom directory</h2><select id="sort" aria-label="Sort rooms"><option value="name">Building A–Z</option><option value="large">Most seats</option><option value="small">Fewest seats</option></select></div>
+<div id="tags"></div><p id="status" role="status">Loading rooms…</p>
+<div id="results"></div>
+</section>
+</main>
+<footer class="wrap">Independent student tool · Pacific time · <a href="https://registrar.ucdavis.edu/faculty-staff/classroom/ga">Registrar directory</a> · CES schedules may be cached for 5 minutes. An open time slot doesn’t guarantee access or reserve a room.</footer>
+<dialog id="loading" aria-labelledby="loading-title" aria-describedby="loading-status">
+  <img src="campus.svg" width="245" height="90" alt="">
+  <h2 id="loading-title">Checking availability…</h2>
+  <progress id="progress" aria-label="Building schedules checked"></progress>
+  <p id="loading-status" role="status"></p>
+  <button id="cancel" type="button">Cancel search</button>
+</dialog>
+</body></html>
