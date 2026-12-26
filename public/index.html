@@ -1,14 +1,35 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Seat · UC Davis classrooms</title><script src="theme.js"></script><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UC Davis Room Finder – Find Empty Classrooms | Open Rooms</title>
+<meta name="description" content="Find empty classrooms at UC Davis for studying or group meetings. Check availability by date and time, then filter by building, capacity and seating type.">
+<link rel="canonical" href="https://open-rooms-eta.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Rooms">
+<meta property="og:title" content="UC Davis Room Finder – Find Empty Classrooms | Open Rooms">
+<meta property="og:description" content="Check classroom availability at UC Davis by time, building, capacity and seating type.">
+<meta property="og:url" content="https://open-rooms-eta.vercel.app/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Open Rooms",
+  "alternateName": "UC Davis Room Finder",
+  "url": "https://open-rooms-eta.vercel.app/"
+}
+</script>
+<script src="theme.js"></script><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body>
 <header><div class="wrap">
-<nav><strong><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffcc53" stroke-width="3"><path d="M4 28V5h15v23M19 5l8 4v19H2M14 16v3"/></svg>Open Seat</strong><span>UC DAVIS</span><a href="https://ces.ucdavis.edu/search-single" target="_blank" rel="noopener">Campus schedule</a>
+<nav><strong><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffcc53" stroke-width="3"><path d="M4 28V5h15v23M19 5l8 4v19H2M14 16v3"/></svg>Open Rooms</strong><span>UC DAVIS</span><a href="https://ces.ucdavis.edu/search-single" target="_blank" rel="noopener">Campus schedule</a>
 <button id="theme" type="button" aria-label="Dark mode">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
 </svg></button></nav>
-<h1>Find a classroom</h1><p>Check when rooms are free across UC Davis.</p>
+<h1>UC Davis Room Finder</h1><p>Find empty classrooms for studying or group meetings.</p>
 <form id="search">
 <label>Date<input type="date" id="day" required></label>
 <label>Start<select id="start"></select></label>

@@ -1,7 +1,7 @@
 # open-rooms
 Find empty classrooms @ uc davis whether ur a club leader, organizer or student who wants some quiet space. 
 
-## Open Seat
+## UC Davis Room Finder
 
 Standalone classroom search for UC Davis. Run with Python 3.12 installed.
 
