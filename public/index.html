@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UC Davis Room Finder – Find Empty Classrooms | Open Rooms</title>
 <meta name="description" content="Find empty classrooms at UC Davis for studying or group meetings. Check availability by date and time, then filter by building, capacity and seating type.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://open-rooms-eta.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Rooms">
@@ -47,10 +50,25 @@
 </aside>
 <section>
 <div class="line title"><h2 id="heading">Classroom directory</h2><select id="sort" aria-label="Sort rooms"><option value="name">Building A–Z</option><option value="large">Most seats</option><option value="small">Fewest seats</option></select></div>
+<div class="guides"><a href="/classrooms.html">Browse classrooms by building</a><a href="#questions">How it works</a></div>
+<noscript>Use the building directory for room details. To check times without JavaScript, use the <a href="https://ces.ucdavis.edu/search-single">UC Davis schedule</a>.</noscript>
 <div id="tags"></div><p id="status" role="status">Loading rooms…</p>
 <div id="results"></div>
 </section>
 </main>
+<section id="questions" class="wrap">
+<h2>Finding a classroom at UC Davis</h2>
+<details open><summary>How do I find an empty classroom?</summary>
+<p>Choose a date and a start and end time in Pacific time. Select one or more buildings, or leave all unchecked to search campus. Select <strong>Check availability</strong> to find rooms with no scheduled event during the entire time you chose.</p></details>
+<details><summary>Which classrooms work for group study?</summary>
+<p>Enter your group size under Minimum seats and choose Movable seating if you want to rearrange chairs. For example, <a href="/classrooms.html#bainer-hall">Bainer Hall 1060</a> seats 45 and has movable seating. Check the schedule before you go.</p></details>
+<details><summary>Does “free until” mean the room is unlocked?</summary>
+<p>No. It marks the next blocked 15-minute interval on the published schedule, or midnight if no later block is shown. A room may be locked or already in use. Open Rooms does not track occupancy.</p></details>
+<details><summary>Where does the data come from, and why are some rooms missing?</summary>
+<p>The <a href="https://registrar.ucdavis.edu/faculty-staff/classroom/ga">UC Davis Registrar</a> lists classroom features. Open Rooms checks <a href="https://ces.ucdavis.edu/search-single">Conference and Event Services schedules</a> and may reuse them for five minutes. If a room has no matching schedule or a lookup fails, it stays in the directory but is excluded from availability results.</p></details>
+<details><summary>Can I reserve a classroom for a club meeting?</summary>
+<p>Open Rooms only checks schedules. For a reservation, contact <a href="https://ces.ucdavis.edu/">UC Davis Conference and Event Services</a> or the department that manages the room.</p></details>
+</section>
 <footer class="wrap">Independent student tool · Pacific time · <a href="https://registrar.ucdavis.edu/faculty-staff/classroom/ga">Registrar directory</a> · CES schedules may be cached for 5 minutes. An open time slot doesn’t guarantee access or reserve a room.</footer>
 <dialog id="loading" aria-labelledby="loading-title" aria-describedby="loading-status">
   <img src="campus.svg" width="245" height="90" alt="">

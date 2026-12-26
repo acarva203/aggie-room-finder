@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://open-rooms-eta.vercel.app/sitemap.xml

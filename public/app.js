@@ -154,5 +154,10 @@ $('query').oninput=buildings;
 for(const id of ['min','seat','sort']) $(id).oninput=render;
 $('clear').onclick=()=>{selected.clear();$('query').value='';buildings();render()};
 $('reset').onclick=()=>{$('min').value=$('seat').value='';$('clear').click()};
-fetch('rooms.json').then(r=>r.json()).then(data=>{rooms=data.sort((a,b)=>a.building.localeCompare(b.building)||a.number.localeCompare(b.number,'en',{numeric:true}));buildings();render()})
+fetch('rooms.json').then(r=>r.json()).then(data=>{
+  const building=new URLSearchParams(location.hash.slice(1)).get('building');
+  if(data.some(room=>room.building===building)) selected.add(building);
+  rooms=data.sort((a,b)=>a.building.localeCompare(b.building)||a.number.localeCompare(b.number,'en',{numeric:true}));
+  buildings();render();
+})
 .catch(()=>{$('status').textContent='Could not load the classroom directory. Reload to retry.'});

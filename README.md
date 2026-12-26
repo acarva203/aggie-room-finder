@@ -22,3 +22,9 @@ Choose one or several buildings, a date and a time range, then check availabilit
 ## Deployment
 
 Vercel builds the `open-rooms` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs the schedule endpoint at `/api/schedule`.
+
+## Search and directory pages
+
+After updating rooms.json, run `python directory.py` and commit both generated files in public/. The static HTML and Markdown pages do not contain live availability. Update canonical URLs, llms.txt, robots.txt, sitemap.xml and directory.py together if the production domain changes.
+
+The public indexnow.txt file verifies the production host for IndexNow. Include its absolute URL as keyLocation when notifying IndexNow of changes.

@@ -16,7 +16,7 @@
   system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
     apply();
-    document.getElementById('theme').addEventListener('click', () => {
+    document.getElementById('theme')?.addEventListener('click', () => {
       preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       apply();
       try { localStorage.setItem('open-seat-theme', preference); } catch {}
