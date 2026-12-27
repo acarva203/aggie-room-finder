@@ -1,6 +1,6 @@
 # Open Rooms — UC Davis Room Finder
 
-> Open Rooms is an independent student tool for finding scheduled gaps in University of California, Davis classrooms. It lets students filter by date, time, building, capacity and seating type.
+> Students can use Open Rooms to look up UC Davis classroom availability for studying or group meetings. This independent tool shows scheduled gaps at the University of California, Davis. It lets students filter by date, time, building, capacity and seating type.
 
 All times are Pacific. Availability is based on published schedules in 15-minute intervals. Schedules may be cached for five minutes. A gap does not guarantee access, actual vacancy or a reservation. Rooms with unverified schedules are excluded from availability results. The directory alone cannot answer which rooms are free right now.
 
@@ -8,7 +8,7 @@ All times are Pacific. Availability is based on published schedules in 15-minute
 
 - [UC Davis Room Finder](https://open-rooms-eta.vercel.app/): Choose a date and time range, optionally select buildings, then check availability.
 - [Classroom directory](https://open-rooms-eta.vercel.app/classrooms.md): Room numbers, building names, seating types, capacities and links to the Registrar, in Markdown.
-- [Browse by building](https://open-rooms-eta.vercel.app/classrooms.html): HTML directory with links to filter the room finder.
+- [Browse by building](https://open-rooms-eta.vercel.app/classrooms.html): Browse classroom photos where available and follow building links to filter the room finder.
 - [Common questions](https://open-rooms-eta.vercel.app/#questions): Schedule interpretation, missing rooms and reservations.
 
 ## Official UC Davis sources
