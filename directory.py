@@ -34,8 +34,13 @@ def build():
             url, number, seats, seat = (r[k] for k in ('url','number','seats','seat'))
             if not url.startswith(SOURCE + '/'):
                 raise ValueError(url)
+            photo_cell = '<td>—</td>'
+            if r.get('photos'):
+                sources = escape(json.dumps(r['photos']))
+                room_label = escape(f'{name} {number}')
+                photo_cell = f'<td data-room="{room_label}" data-photos="{sources}">—</td>'
             rows.append(f'<tr><th scope="row"><a href="{escape(url)}">{escape(number)}</a></th>'
-                        f'<td>{int(seats)}</td><td>{escape(seat)}</td></tr>')
+                        f'<td>{int(seats)}</td><td>{escape(seat)}</td>{photo_cell}</tr>')
             md.append(f'| [{number}]({url}) | {seats} | {seat} |')
         md.append('')
         action = (f'<a href="/#building={quote(name)}">Check availability in {escape(name)}</a>'
@@ -43,7 +48,7 @@ def build():
         sections.extend([f'<section id="{slug}"><h2>{escape(label)}</h2>',
                          f'<p>{action} · <a href="#buildings">All buildings</a></p>',
                          f'<table aria-label="{escape(label)} classrooms"><thead><tr>'
-                         '<th>Room</th><th>Seats</th><th>Seating</th></tr></thead><tbody>',
+                         '<th>Room</th><th>Seats</th><th>Seating</th><th>Photos</th></tr></thead><tbody>',
                          *rows, '</tbody></table></section>'])
     schema = {'@context':'https://schema.org','@type':'CollectionPage','name':title,
               'url':ROOT+'classrooms.html','description':intro,'isBasedOn':SOURCE,
@@ -56,6 +61,7 @@ def build():
 <link rel="canonical" href="{ROOT}classrooms.html">
 <link rel="alternate" type="text/markdown" href="/classrooms.md">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script defer src="/photos.js"></script>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{json.dumps(schema)}</script>

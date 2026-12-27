@@ -16,4 +16,9 @@ for tr in s.select('tr'):
     rooms.append(dict(building=name,number=num,seats=int(cells[1].text),seat=seat,
         code=codes.get(name.split()[0]),url=urljoin(url,cells[0].a['href'])))
 assert len(rooms)>100
+with open('public/rooms.json') as previous:
+    photos = {r['url']: r['photos'] for r in json.load(previous) if r.get('photos')}
+for room in rooms:
+    if room['url'] in photos:
+        room['photos'] = photos[room['url']]
 json.dump(rooms,open('public/rooms.json','w'),indent=1)

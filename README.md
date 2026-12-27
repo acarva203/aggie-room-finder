@@ -28,3 +28,7 @@ Vercel builds the `open-rooms` project from this repository. Push to `main` to d
 After updating rooms.json, run `python directory.py` and commit both generated files in public/. The static HTML and Markdown pages do not contain live availability. Update canonical URLs, llms.txt, robots.txt, sitemap.xml and directory.py together if the production domain changes.
 
 The public indexnow.txt file verifies the production host for IndexNow. Include its absolute URL as keyLocation when notifying IndexNow of changes.
+
+## Classroom photos
+
+The optional photos field in public/rooms.json contains image links from the corresponding UC Davis Registrar room page. The gallery requests one image at a time after a visitor opens Photos. The catalog refresh preserves links by Registrar URL. When adding or changing pictures, check the official room page, update the photos array and run `python directory.py` to refresh the building directory.

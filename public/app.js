@@ -84,6 +84,7 @@ function render(){
     link.href=url;link.target='_blank';link.rel='noopener';
     link.setAttribute('aria-label','Room details for '+title.firstChild.textContent);
     row.append(title,element('span',seats+' seats'),element('span',seat),link);
+    if(room.photos?.length) row.insertBefore(photoToggle(building+" "+number,room.photos,row),link);
     $('results').append(row);
     count++;
   }

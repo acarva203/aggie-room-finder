@@ -5,7 +5,11 @@
   "seats": 45,
   "seat": "Movable",
   "code": "BAINER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1060"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1060",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1060%20Banier_From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1060%20Banier_From%20Front%201.JPG"
+  ]
  },
  {
   "building": "Bainer Hall",
@@ -13,7 +17,11 @@
   "seats": 30,
   "seat": "Movable",
   "code": "BAINER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1128"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1128",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1128%20Banier_From%20Back%203.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/bainer_1128_from_front.jpg"
+  ]
  },
  {
   "building": "Bainer Hall",
@@ -21,7 +29,11 @@
   "seats": 49,
   "seat": "Movable",
   "code": "BAINER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1130"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1130",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1130%20Banier_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1130%20Banier_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Bainer Hall",
@@ -29,7 +41,11 @@
   "seats": 48,
   "seat": "Movable",
   "code": "BAINER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1132"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1132",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1132%20Banier_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1132%20Banier_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Bainer Hall",
@@ -37,7 +53,11 @@
   "seats": 32,
   "seat": "Movable",
   "code": "BAINER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1134"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/bainer-1134",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1134%20Banier_From%20Back%203.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1134%20Banier_From%20Back%202.JPG"
+  ]
  },
  {
   "building": "California Hall",
@@ -45,7 +65,11 @@
   "seats": 579,
   "seat": "Fixed",
   "code": "CALIFO",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/california-1100"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/california-1100",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1100%20CALIFO_fromBack.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1100%20CALIFO_fromFront.jpg"
+  ]
  },
  {
   "building": "Chemistry",
@@ -53,7 +77,11 @@
   "seats": 134,
   "seat": "Fixed",
   "code": "CHEMIS",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/chemistry-179"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/chemistry-179",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/179%20Chemistry_From%20Back%203.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/179%20Chemistry_From%20Front%203.JPG"
+  ]
  },
  {
   "building": "Cruess Hall",
@@ -61,7 +89,11 @@
   "seats": 50,
   "seat": "Movable",
   "code": null,
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-107"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-107",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Cruess%20107%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Cruess%20107%20Front2.jpg"
+  ]
  },
  {
   "building": "Cruess Hall",
@@ -69,7 +101,11 @@
   "seats": 212,
   "seat": "Fixed",
   "code": null,
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-1002"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-1002",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Cruess%201002%20Side.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Cruess%201002%20Front.jpg"
+  ]
  },
  {
   "building": "Cruess Hall",
@@ -77,7 +113,11 @@
   "seats": 88,
   "seat": "Fixed",
   "code": null,
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-1003"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/cruess-1003",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Cruess%201003%20FrontCorner.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Cruess%201003%20Rear.jpg"
+  ]
  },
  {
   "building": "Edwards Family Athletics Center",
@@ -85,7 +125,11 @@
   "seats": 142,
   "seat": "Fixed",
   "code": null,
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1010"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1010",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/EFAC%201010%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/EFAC%201010%20Seats.jpg"
+  ]
  },
  {
   "building": "Edwards Family Athletics Center",
@@ -93,7 +137,11 @@
   "seats": 18,
   "seat": "Movable",
   "code": null,
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1011"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1011",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/EFAC%201011%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/EFAC%201011%20Rear%20Door.jpg"
+  ]
  },
  {
   "building": "Edwards Family Athletics Center",
@@ -101,7 +149,10 @@
   "seats": 18,
   "seat": "Movable",
   "code": null,
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1012"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/edwards-1012",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/EFAC%201012%20Rear.jpg"
+  ]
  },
  {
   "building": "Edwards Family Athletics Center",
@@ -125,7 +176,11 @@
   "seats": 192,
   "seat": "Fixed",
   "code": "EVERSO",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/everson-176"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/everson-176",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/176%20Everson_From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/176%20Everson_From%20Front%203.JPG"
+  ]
  },
  {
   "building": "Giedt Hall",
@@ -133,7 +188,11 @@
   "seats": 278,
   "seat": "Fixed",
   "code": "GIEDT",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1001"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1001",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1001%20Giedt_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1001%20Giedt_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Giedt Hall",
@@ -141,7 +200,11 @@
   "seats": 185,
   "seat": "Fixed",
   "code": "GIEDT",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1002"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1002",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Giedt%20Hall_1002_frontleft.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Giedt%20Hall_1002_back.jpg"
+  ]
  },
  {
   "building": "Giedt Hall",
@@ -149,7 +212,11 @@
   "seats": 173,
   "seat": "Fixed",
   "code": "GIEDT",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1003"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1003",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1003%20Giedt_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1003%20Giedt_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Giedt Hall",
@@ -157,7 +224,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "GIEDT",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1006"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1006",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Giedt%20Hall_1006_frontleft.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Giedt%20Hall_1006_backleft.jpg"
+  ]
  },
  {
   "building": "Giedt Hall",
@@ -165,7 +236,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "GIEDT",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1007"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/giedt-1007",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Giedt%20Hall_1007_frontleft.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Giedt%20Hall_1007_backleft.jpg"
+  ]
  },
  {
   "building": "Grove",
@@ -173,7 +248,11 @@
   "seats": 30,
   "seat": "Movable",
   "code": "SURG3",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/grove-1283"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/grove-1283",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1283%20Grove_From%20Front%202.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1283%20Grove_From%20Back%202.jpg"
+  ]
  },
  {
   "building": "Grove",
@@ -181,7 +260,11 @@
   "seats": 138,
   "seat": "Fixed",
   "code": "SURG3",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/grove-1309"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/grove-1309",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1309%20Grove_From%20Front%203.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1309%20Grove_From%20Back%202.JPG"
+  ]
  },
  {
   "building": "Hart Hall",
@@ -189,7 +272,11 @@
   "seats": 16,
   "seat": "Movable",
   "code": "HART",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1106"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1106",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hart1106_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hart1106_back.jpg"
+  ]
  },
  {
   "building": "Hart Hall",
@@ -197,7 +284,11 @@
   "seats": 30,
   "seat": "Movable",
   "code": "HART",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1116"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1116",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1116%20Hart_From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1116%20Hart_From%20Back.jpg"
+  ]
  },
  {
   "building": "Hart Hall",
@@ -205,7 +296,11 @@
   "seats": 34,
   "seat": "Movable",
   "code": "HART",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1120"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1120",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1120%20Hart_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1120%20Hart_From%20Front.jpg"
+  ]
  },
  {
   "building": "Hart Hall",
@@ -213,7 +308,11 @@
   "seats": 34,
   "seat": "Movable",
   "code": "HART",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1128"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1128",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1128%20Hart_From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1128%20Hart_From%20Back.jpg"
+  ]
  },
  {
   "building": "Hart Hall",
@@ -221,7 +320,11 @@
   "seats": 59,
   "seat": "Fixed",
   "code": "HART",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1130"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1130",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/thumbnail_Hart_1130_back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/thumbnail_Hart_1130_front.jpg"
+  ]
  },
  {
   "building": "Hart Hall",
@@ -229,7 +332,11 @@
   "seats": 79,
   "seat": "Fixed",
   "code": "HART",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1150"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hart-1150",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/thumbnail_Hart_1150_back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/thumbnail_Hart_1150_front.jpg"
+  ]
  },
  {
   "building": "Hart Hall",
@@ -253,7 +360,13 @@
   "seats": 49,
   "seat": "Movable",
   "code": "HICKEY",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hickey-290"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hickey-290",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/290%20Hickey%20Gym-From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/290%20Hickey%20Gym-From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/290%20Hickey%20Gym-From%20Front%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/290%20Hickey%20Gym-From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Hoagland",
@@ -261,7 +374,11 @@
   "seats": 43,
   "seat": "Movable",
   "code": "HOAGLA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-108"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-108",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hoagland108_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hoagland108_back.jpg"
+  ]
  },
  {
   "building": "Hoagland",
@@ -269,7 +386,11 @@
   "seats": 51,
   "seat": "Movable",
   "code": "HOAGLA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-113"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-113",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hoagland113_back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/113%20Hoagland.jpg"
+  ]
  },
  {
   "building": "Hoagland",
@@ -277,7 +398,11 @@
   "seats": 63,
   "seat": "Movable",
   "code": "HOAGLA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-168"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hoagland-168",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hoagland_1681.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hoagland_168a1.jpg"
+  ]
  },
  {
   "building": "Hunt Hall",
@@ -285,7 +410,11 @@
   "seats": 195,
   "seat": "Fixed",
   "code": "HUNT",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hunt-100"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hunt-100",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hh0100.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hunt_100.JPG"
+  ]
  },
  {
   "building": "Hunt Hall",
@@ -293,7 +422,11 @@
   "seats": 29,
   "seat": "Movable",
   "code": "HUNT",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hunt-110"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hunt-110",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hunt_110a.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/hunt_110.jpg"
+  ]
  },
  {
   "building": "Hutchison Hall",
@@ -301,7 +434,11 @@
   "seats": 37,
   "seat": "Movable",
   "code": "HUTCHI",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hutchison-102"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hutchison-102",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/102%20Hutchinson_From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/102%20Hutchinson_From%20Back.jpg"
+  ]
  },
  {
   "building": "Hutchison Hall",
@@ -309,7 +446,11 @@
   "seats": 80,
   "seat": "Fixed",
   "code": "HUTCHI",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hutchison-115"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/hutchison-115",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/115%20Hutchinson_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/115%20Hutchinson_From%20Front.jpg"
+  ]
  },
  {
   "building": "Kerr Hall",
@@ -317,7 +458,11 @@
   "seats": 49,
   "seat": "Movable",
   "code": "KERR",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/kerr-293"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/kerr-293",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/kerr293_a.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/kerr293_b.jpg"
+  ]
  },
  {
   "building": "Khaira Lecture Hall",
@@ -325,7 +470,11 @@
   "seats": 511,
   "seat": "Fixed",
   "code": "KHAIRA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/khaira -123"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/khaira -123",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/sciences_lecture_hall_123a.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/slh0132.jpg"
+  ]
  },
  {
   "building": "Kleiber Hall",
@@ -333,7 +482,11 @@
   "seats": 242,
   "seat": "Fixed",
   "code": "KLEIBE",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/kleiber-3"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/kleiber-3",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/kl0003.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/kl0003a.jpg"
+  ]
  },
  {
   "building": "Medsci C",
@@ -341,7 +494,11 @@
   "seats": 207,
   "seat": "Movable",
   "code": "MEDSCC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/medsci-c-180"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/medsci-c-180",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/mdsc_c_180.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/mdsc_c_180a1.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -349,7 +506,11 @@
   "seats": 127,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-6"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-6",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/6%20Olson_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/6%20Olson_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -357,7 +518,11 @@
   "seats": 36,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-101"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-101",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20101_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20101_back.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -365,7 +530,11 @@
   "seats": 36,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-105"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-105",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/ol105b_up1.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/105%20OLSON_From%20Front2.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -373,7 +542,11 @@
   "seats": 74,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-106"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-106",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/106%20Olson_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/106%20Olson_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -381,7 +554,11 @@
   "seats": 15,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-109"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-109",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/IMG_2556.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/IMG_2553.JPG"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -389,7 +566,11 @@
   "seats": 20,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-117"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-117",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_117_backright.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_117_frontleft.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -397,7 +578,11 @@
   "seats": 77,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-118"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-118",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/118%20OLSON_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/118%20OLSON_From%20Front.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -405,7 +590,11 @@
   "seats": 32,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-125"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-125",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20125_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20125_back.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -413,7 +602,11 @@
   "seats": 32,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-141"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-141",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20141_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20141_back.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -421,7 +614,11 @@
   "seats": 15,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-144"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-144",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/IMG_2555.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/IMG_2554.JPG"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -429,7 +626,11 @@
   "seats": 77,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-146"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-146",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_146_backright.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_146_frontright.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -437,7 +638,11 @@
   "seats": 54,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-147"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-147",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_147_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_147_backright.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -445,7 +650,11 @@
   "seats": 20,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-151"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-151",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_151_backleft.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_151_frontleft.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -453,7 +662,11 @@
   "seats": 74,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-158"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-158",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/158%20Olson_From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/158%20Olson_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -461,7 +674,11 @@
   "seats": 20,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-159"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-159",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20159%20whiteboard.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20159%20instructor%20perspective.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -469,7 +686,11 @@
   "seats": 36,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-163"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-163",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20163_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20163_back.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -477,7 +698,11 @@
   "seats": 32,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-167"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-167",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20167%20screen.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20167%20Desks.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -485,7 +710,11 @@
   "seats": 54,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-205"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-205",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/205%20OLSON_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/205%20OLSON_From%20Front.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -493,7 +722,11 @@
   "seats": 127,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-206"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-206",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/206%20Olson_From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/206%20Olson_From%20Front%201.JPG"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -501,7 +734,11 @@
   "seats": 49,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-207"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-207",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/207%20OLSON_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/207%20OLSON_From%20Front.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -509,7 +746,11 @@
   "seats": 49,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-217"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-217",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_217_frontleft.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_217_frontright.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -517,7 +758,11 @@
   "seats": 56,
   "seat": "Fixed",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-223"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-223",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_223_backleft%20%282%29.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_223_frontleft.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -525,7 +770,11 @@
   "seats": 32,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-227"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-227",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/227%20OLSON_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/227%20OLSON_From%20Front.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -533,7 +782,11 @@
   "seats": 20,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-244"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-244",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_244_back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_244_frontleft.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -541,7 +794,11 @@
   "seats": 80,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-250"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-250",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_250_projector.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_250_frontright.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -549,7 +806,11 @@
   "seats": 49,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-251"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-251",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_251_backright1.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson_251_front.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -557,7 +818,11 @@
   "seats": 49,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-261"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-261",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/ol261_up.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/261%20OLSON_From%20Back.jpg"
+  ]
  },
  {
   "building": "Olson Hall",
@@ -565,7 +830,11 @@
   "seats": 34,
   "seat": "Movable",
   "code": "OLSON",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-267"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/olson-267",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/267%20OLSON_From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Olson%20267%20instructor%20perspective.jpg"
+  ]
  },
  {
   "building": "Physics",
@@ -573,7 +842,11 @@
   "seats": 49,
   "seat": "Movable",
   "code": "PHYSIC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-130"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-130",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/130%20Physics_From%20Front%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/130%20Physics_From%20Back%202.JPG"
+  ]
  },
  {
   "building": "Physics",
@@ -581,7 +854,11 @@
   "seats": 41,
   "seat": "Movable",
   "code": "PHYSIC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-140"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-140",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/140%20Physics_From%20Front%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/140%20Physics_From%20Back%202.JPG"
+  ]
  },
  {
   "building": "Physics",
@@ -589,7 +866,11 @@
   "seats": 45,
   "seat": "Movable",
   "code": "PHYSIC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-148"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/physics-148",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/148%20Physics_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/148%20Physics_From%20Front%201.JPG"
+  ]
  },
  {
   "building": "Robbins Hall",
@@ -597,7 +878,11 @@
   "seats": 25,
   "seat": "Movable",
   "code": "ROBBIN",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/robbins-146"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/robbins-146",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Robbins%20146%20From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Robbins%20146%20From%20Front.jpg"
+  ]
  },
  {
   "building": "Rock Hall",
@@ -605,7 +890,11 @@
   "seats": 416,
   "seat": "Fixed",
   "code": "ROCK",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/rock-194"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/rock-194",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Rock%20Hall%20front%209-25-2013.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Rock%20Hall%20back%209-25-2013.jpg"
+  ]
  },
  {
   "building": "Roessler Hall",
@@ -613,7 +902,11 @@
   "seats": 85,
   "seat": "Fixed",
   "code": "ROESSL",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/roessler-55"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/roessler-55",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Roessler%2055%20From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Roessler%2055%20From%20Front.jpg"
+  ]
  },
  {
   "building": "Roessler Hall",
@@ -621,7 +914,11 @@
   "seats": 186,
   "seat": "Fixed",
   "code": "ROESSL",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/roessler-66"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/roessler-66",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/66%20Roessler_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/66%20Roessler_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Shields",
@@ -629,7 +926,11 @@
   "seats": 92,
   "seat": "Movable",
   "code": null,
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/shields-167"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/shields-167",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/167%20Shields%20Library_fromBack.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/167%20Shields%20Library_fromFront2.jpg"
+  ]
  },
  {
   "building": "Social Sciences & Humanities",
@@ -637,7 +938,11 @@
   "seats": 20,
   "seat": "Movable",
   "code": "SOCSCI",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-70"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-70",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/socialsciences70_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/socialsciences70_back.jpg"
+  ]
  },
  {
   "building": "Social Sciences & Humanities",
@@ -645,7 +950,13 @@
   "seats": 35,
   "seat": "Movable",
   "code": "SOCSCI",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-80"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-80",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/80%20Social%20Sciences_From%20Rear%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/80%20Social%20Sciences_From%20Rear%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/80%20Social%20Sciences_From%20Front%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/80%20Social%20Sciences_From%20Front%201.JPG"
+  ]
  },
  {
   "building": "Social Sciences & Humanities",
@@ -653,7 +964,11 @@
   "seats": 39,
   "seat": "Movable",
   "code": "SOCSCI",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-90"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-90",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/socialsciences90_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/90%20Social%20Sciences.jpg"
+  ]
  },
  {
   "building": "Social Sciences & Humanities",
@@ -661,7 +976,11 @@
   "seats": 369,
   "seat": "Fixed",
   "code": "SOCSCI",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-1100"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/ssh-1100",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1100%20SOCSCI_fromBack.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/socialsciences1100_front.jpg"
+  ]
  },
  {
   "building": "Storer Hall",
@@ -669,7 +988,11 @@
   "seats": 150,
   "seat": "Fixed",
   "code": "STORER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1322"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1322",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/thumbnail_Storer_1322_back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/thumbnail_Storer_1322_front.jpg"
+  ]
  },
  {
   "building": "Storer Hall",
@@ -677,7 +1000,11 @@
   "seats": 32,
   "seat": "Movable",
   "code": "STORER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1342"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1342",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1342%20Storer_From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1342%20Storer_From%20Back.jpg"
+  ]
  },
  {
   "building": "Storer Hall",
@@ -685,7 +1012,11 @@
   "seats": 43,
   "seat": "Movable",
   "code": "STORER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1344"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/storer-1344",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1344%20Storer_From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1344%20Storer_From%20Back.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -693,7 +1024,11 @@
   "seats": 175,
   "seat": "Fixed",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1010"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1010",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201010%20From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201010%20From%20Front.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -701,7 +1036,11 @@
   "seats": 426,
   "seat": "Fixed",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1020"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1020",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201020%20From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201020%20From%20Front.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -717,7 +1056,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1212"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1212",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201212%20From%20Door.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201212%20From%20Back.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -725,7 +1068,11 @@
   "seats": 72,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1214"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1214",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201214%20From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201214%20From%20Door.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -733,7 +1080,11 @@
   "seats": 120,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1215"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1215",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201215%20From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201215%20Screens.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -741,7 +1092,11 @@
   "seats": 72,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1218"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-1218",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201218%20From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%201218%20From%20Front%202.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -749,7 +1104,10 @@
   "seats": 12,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2000E"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2000E",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%202000E%20From%20Door.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -757,7 +1115,11 @@
   "seats": 175,
   "seat": "Fixed",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2010"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2010",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%202010%20From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%202010%20From%20Back.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -765,7 +1127,11 @@
   "seats": 124,
   "seat": "Fixed",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/TLC-2215"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/TLC-2215",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%202215%20From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%202215%20From%20Back.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -773,7 +1139,11 @@
   "seats": 72,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2218"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-2218",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%202218%20From%20Door.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%202218%20From%20Back.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -781,7 +1151,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3210"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3210",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%203210%20From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%203210%20From%20Center.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -789,7 +1163,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3211"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3211",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%203211A.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%203211B.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -797,7 +1175,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3212"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3212",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/3212%20TLCA.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/3212%20TLCB.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -805,7 +1187,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3213"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3213",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/3213%20TLCA.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/3213%20TLCB.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -813,7 +1199,10 @@
   "seats": 72,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3214"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3214",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/3214%20TLC_From%20PDF.JPG"
+  ]
  },
  {
   "building": "TLC",
@@ -821,7 +1210,11 @@
   "seats": 120,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3215"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3215",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%203215A.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/TLC%203215B.jpg"
+  ]
  },
  {
   "building": "TLC",
@@ -829,7 +1222,10 @@
   "seats": 72,
   "seat": "Movable",
   "code": "TLC",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3218"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/tlc-3218",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/3218%20TLC_From%20PDF.JPG"
+  ]
  },
  {
   "building": "Veihmeyer Hall",
@@ -837,7 +1233,11 @@
   "seats": 34,
   "seat": "Fixed",
   "code": "VEIHME",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/veihmeyer-116"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/veihmeyer-116",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/veih116b_up.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/116%20Veihmeyer.jpg"
+  ]
  },
  {
   "building": "Veihmeyer Hall",
@@ -845,7 +1245,11 @@
   "seats": 95,
   "seat": "Fixed",
   "code": "VEIHME",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/veihmeyer-212"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/veihmeyer-212",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Veihmeyer%20212%20front%209-25-2013.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Veihmeyer%20212%20back%209-24-2013.jpg"
+  ]
  },
  {
   "building": "Walker Hall",
@@ -853,7 +1257,10 @@
   "seats": 194,
   "seat": "Fixed",
   "code": "WALKER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1310"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1310",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Walker%201310%20Rear.jpg"
+  ]
  },
  {
   "building": "Walker Hall",
@@ -861,7 +1268,10 @@
   "seats": 72,
   "seat": "Movable",
   "code": "WALKER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1320"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1320",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Walker%2013201.jpg"
+  ]
  },
  {
   "building": "Walker Hall",
@@ -869,7 +1279,11 @@
   "seats": 99,
   "seat": "Movable",
   "code": "WALKER",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1330"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/walker-1330",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1330%20Walker%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1330%20Walker%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -877,7 +1291,11 @@
   "seats": 35,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-1"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-1",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1%20Wellman_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1%20Wellman_From%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -885,7 +1303,11 @@
   "seats": 199,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-2"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-2",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%202%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%202%20Side.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -893,7 +1315,10 @@
   "seats": 35,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-3"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-3",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellman003_front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -901,7 +1326,11 @@
   "seats": 35,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-5"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-5",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellman005_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellman005_back.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -909,7 +1338,11 @@
   "seats": 105,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-6"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-6",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%206%20Front1.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%206%20Rear%20Pano.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -917,7 +1350,11 @@
   "seats": 35,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-7"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-7",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/7%20Wellman_From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/7%20Wellman_From%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -925,7 +1362,11 @@
   "seats": 36,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-25"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-25",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/25%20Wellman%20From%20Back.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/25%20Wellman%20From%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -933,7 +1374,11 @@
   "seats": 105,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-26"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-26",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%2026%20Front1.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%2026%20Rear.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -941,7 +1386,10 @@
   "seats": 28,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-27"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-27",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%2027%20back.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -949,7 +1397,11 @@
   "seats": 25,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-101"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-101",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/101%20Wellman_From%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/we0101.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -957,7 +1409,10 @@
   "seats": 25,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-103"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-103",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/103%20Wellman_From%20Back.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -965,7 +1420,11 @@
   "seats": 25,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-105"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-105",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/we0105a.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/we0105.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -973,7 +1432,11 @@
   "seats": 128,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-106"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-106",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20106%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20106%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -981,7 +1444,11 @@
   "seats": 25,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-107"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-107",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellmn_107a.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellmn_107b.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -989,7 +1456,11 @@
   "seats": 35,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-109"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-109",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/109%20Wellman_From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/109%20Wellman_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -997,7 +1468,11 @@
   "seats": 56,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-115"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-115",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20115%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20115%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1005,7 +1480,11 @@
   "seats": 82,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-119"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-119",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20119%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20119%20Desk.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1013,7 +1492,11 @@
   "seats": 29,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-123"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-123",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellman123_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellman123_back.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1021,7 +1504,11 @@
   "seats": 128,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-126"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-126",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20126%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20126%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1029,7 +1516,11 @@
   "seats": 29,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-127"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-127",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/we0127.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/we0127a.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1037,7 +1528,11 @@
   "seats": 23,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-129"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-129",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellman129_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wellman129_back.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1045,7 +1540,11 @@
   "seats": 40,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-201"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-201",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/201%20Wellman_From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/201%20Wellman_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1053,7 +1552,11 @@
   "seats": 87,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-202"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-202",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20202%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20202%20FrontDesk2.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1061,7 +1564,11 @@
   "seats": 27,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-203"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-203",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/203%20Wellman-From%20Front%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/203%20Wellman-From%20Back%201.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1069,7 +1576,11 @@
   "seats": 35,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-205"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-205",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/205%20Wellman_From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/205%20Wellman_From%20Front%201.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1077,7 +1588,11 @@
   "seats": 41,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-207"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-207",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/207%20Wellman_From%20Back%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/207%20Wellman_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1085,7 +1600,11 @@
   "seats": 70,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-212"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-212",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20212%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20212%20Rear.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1093,7 +1612,11 @@
   "seats": 102,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-216"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-216",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/216%20Wellman_From%20Rear%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20216%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1101,7 +1624,11 @@
   "seats": 102,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-226"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-226",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/226%20Wellman_From%20Rear%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20226%20Front%202.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1109,7 +1636,11 @@
   "seats": 34,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-229"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-229",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/229%20Wellman_From%20Rear%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/229%20Wellman_From%20Front%201.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1117,7 +1648,11 @@
   "seats": 80,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-230"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-230",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/230%20Wellman-From%20Back%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20230%20Front.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1125,7 +1660,11 @@
   "seats": 32,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-233"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-233",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/233%20Wellman_From%20Back%2021.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/233%20Wellman_From%20Front%201.JPG"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1133,7 +1672,11 @@
   "seats": 104,
   "seat": "Fixed",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-234"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-234",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/234%20Wellman-From%20Front%201.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Wellman%20234%20Rear.jpg"
+  ]
  },
  {
   "building": "Wellman Hall",
@@ -1141,7 +1684,11 @@
   "seats": 24,
   "seat": "Movable",
   "code": "WELLMA",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-235"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wellman-235",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/235%20Wellman_From%20Rear%202.JPG",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/235%20Wellman_From%20Front%202.JPG"
+  ]
  },
  {
   "building": "Wickson Hall",
@@ -1149,7 +1696,11 @@
   "seats": 46,
   "seat": "Movable",
   "code": "WICKSO",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wickson-1020"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wickson-1020",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wi1020.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1020%20Wickson_From%20Front.jpg"
+  ]
  },
  {
   "building": "Wickson Hall",
@@ -1157,7 +1708,11 @@
   "seats": 36,
   "seat": "Movable",
   "code": "WICKSO",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wickson-1038"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/wickson-1038",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/wickson1038_front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/1038%20Wickson_From%20Front.jpg"
+  ]
  },
  {
   "building": "Young Hall",
@@ -1165,7 +1720,11 @@
   "seats": 76,
   "seat": "Fixed",
   "code": "YOUNG",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-184"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-184",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20184%20Front.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20184%20Rear.jpg"
+  ]
  },
  {
   "building": "Young Hall",
@@ -1173,7 +1732,11 @@
   "seats": 33,
   "seat": "Movable",
   "code": "YOUNG",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-192"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-192",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20192%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20192%20Front.jpg"
+  ]
  },
  {
   "building": "Young Hall",
@@ -1181,7 +1744,11 @@
   "seats": 108,
   "seat": "Fixed",
   "code": "YOUNG",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-194"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-194",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20194%20Rear.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20194%20Front.jpg"
+  ]
  },
  {
   "building": "Young Hall",
@@ -1189,6 +1756,10 @@
   "seats": 290,
   "seat": "Fixed",
   "code": "YOUNG",
-  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-198"
+  "url": "https://registrar.ucdavis.edu/faculty-staff/classroom/ga/young-198",
+  "photos": [
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20198%20Rear%202.jpg",
+   "https://local-resources.ucdavis.edu/local_resources/images/room-lookup/Young%20198%20Front.jpg"
+  ]
  }
 ]
