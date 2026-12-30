@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "regions": ["sfo1"],
   "outputDirectory": "public",
   "functions": {
     "api/schedule.py": {"includeFiles": "public/rooms.json", "maxDuration": 30}

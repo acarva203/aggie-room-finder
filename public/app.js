@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const selected = new Set();
-const MAX_REQUESTS=3, REQUEST_MS=6000, SEARCH_MS=15000;
+const MAX_REQUESTS=5, REQUEST_MS=6000, SEARCH_MS=15000;
 let rooms=[], run=null;
 const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
 $('day').value=$('day').min=today;

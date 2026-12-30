@@ -1,4 +1,4 @@
-import json, re, urllib.request, time, threading, os
+import gzip, json, re, urllib.request, time, threading, os, zlib
 from datetime import date
 from html import unescape
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -10,7 +10,7 @@ CODES = {r['code'] for r in json.loads((PUBLIC/'rooms.json').read_text()) if r['
 CES = 'https://ces-apps.ucdavis.edu/Public/plan/space/spaceAvail2.cfm'
 cache = {}
 locks = {code: threading.Lock() for code in CODES}
-limit = threading.Semaphore(3)
+limit = threading.Semaphore(5)
 FRESH_SECONDS = 300
 
 def parse(html, day):
@@ -45,9 +45,17 @@ def schedule(code,day):
                 return old[2], remaining
         body=urlencode(dict(bldgid=code,roomid='',date=day.strftime('%Y%m%d'),getDate=day.strftime('%m/%d/%Y')))
         with limit:
-            req=urllib.request.Request(CES,body.encode(),headers={"User-Agent":"OpenSeat/1.0 (UC Davis classroom directory)"})
+            req=urllib.request.Request(CES,body.encode(),headers={
+                "User-Agent":"OpenSeat/1.0 (UC Davis classroom directory)",
+                "Accept-Encoding":"gzip",
+            })
             with urllib.request.urlopen(req,timeout=5) as response:
                 raw=response.read()
+                if response.headers.get('Content-Encoding', '').lower() == 'gzip':
+                    try:
+                        raw = gzip.decompress(raw)
+                    except (OSError, EOFError, zlib.error) as exc:
+                        raise ValueError('Invalid compressed schedule') from exc
         rows=parse(raw.decode(errors='replace'),day)
         cache[code]=(day,time.monotonic(),rows)
         return rows, FRESH_SECONDS

@@ -1,3 +1,4 @@
+import gzip
 import json
 import unittest
 from unittest.mock import patch
@@ -20,8 +21,24 @@ class ScheduleTests(unittest.TestCase):
 
     @patch.dict(cache, clear=True)
     @patch('server.urllib.request.urlopen')
+    def test_compressed_schedule(self, request):
+        response = request.return_value.__enter__.return_value
+        response.headers = {'Content-Encoding':'gzip'}
+        compressed = gzip.compress(sample().encode())
+        response.read.return_value = compressed[:-5]
+        with self.assertRaises(ValueError):
+            schedule_response('BAINER', day)
+        self.assertNotIn('BAINER', cache)
+        response.read.return_value = compressed
+        body, _ = schedule_response('BAINER', day)
+        self.assertEqual(json.loads(body), {'1060':'1000'*19})
+        self.assertEqual(request.call_args.args[0].get_header('Accept-encoding'),'gzip')
+
+    @patch.dict(cache, clear=True)
+    @patch('server.urllib.request.urlopen')
     @patch('server.time.monotonic')
     def test_reuse_does_not_extend_freshness(self, now, request):
+        request.return_value.__enter__.return_value.headers = {}
         request.return_value.__enter__.return_value.read.return_value = sample().encode()
         now.return_value = 0
         body, policy = schedule_response('BAINER', day)
