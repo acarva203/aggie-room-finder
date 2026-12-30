@@ -14,11 +14,12 @@ class handler(BaseHTTPRequestHandler):
         except (KeyError, ValueError):
             return self.send_error(400)
         try:
-            data, policy = schedule_response(code, day)
+            data, policy, expires = schedule_response(code, day)
         except (ValueError, OSError):
             return self.send_error(502)
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Cache-Control', policy)
+        self.send_header('X-Schedule-Expires', str(expires))
         self.end_headers()
         self.wfile.write(data)

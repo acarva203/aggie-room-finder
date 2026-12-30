@@ -9,6 +9,7 @@
 <meta name="description" content="Look up UC Davis classroom availability by date and time. Find empty classrooms for studying or group meetings, filter by building and view room photos.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/rooms.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="/schedules.mjs">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://aggie-room-finder.vercel.app/">
@@ -35,7 +36,7 @@
   "url": "https://aggie-room-finder.vercel.app/"
 }
 </script>
-<script src="theme.js"></script><link rel="stylesheet" href="style.css"><script defer src="photos.js"></script><script defer src="app.js"></script></head>
+<script src="theme.js"></script><link rel="stylesheet" href="style.css"><script defer src="photos.js"></script><script type="module" src="app.js"></script></head>
 <body>
 <header><div class="wrap">
 <nav><strong><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffcc53" stroke-width="3"><path d="M4 28V5h15v23M19 5l8 4v19H2M14 16v3"/></svg>Aggie Room Finder</strong><span>UC DAVIS</span><a href="https://ces.ucdavis.edu/search-single" target="_blank" rel="noopener">Campus schedule</a>

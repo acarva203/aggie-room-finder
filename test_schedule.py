@@ -30,22 +30,28 @@ class ScheduleTests(unittest.TestCase):
             schedule_response('BAINER', day)
         self.assertNotIn('BAINER', cache)
         response.read.return_value = compressed
-        body, _ = schedule_response('BAINER', day)
+        body, _, _ = schedule_response('BAINER', day)
         self.assertEqual(json.loads(body), {'1060':'1000'*19})
         self.assertEqual(request.call_args.args[0].get_header('Accept-encoding'),'gzip')
 
     @patch.dict(cache, clear=True)
     @patch('server.urllib.request.urlopen')
     @patch('server.time.monotonic')
-    def test_reuse_does_not_extend_freshness(self, now, request):
+    @patch('server.time.time')
+    def test_reuse_does_not_extend_freshness(self, clock, now, request):
         request.return_value.__enter__.return_value.headers = {}
         request.return_value.__enter__.return_value.read.return_value = sample().encode()
         now.return_value = 0
-        body, policy = schedule_response('BAINER', day)
+        clock.return_value = 1000
+        body, policy, expires = schedule_response('BAINER', day)
+        self.assertEqual(expires, 1300)
         self.assertEqual(json.loads(body), {'1060': '1000'*19})
         self.assertIn('max-age=60, s-maxage=240', policy)
         now.return_value = 289.2
-        same, policy = schedule_response('BAINER', day)
+        clock.return_value = 1289.2
+        same, policy, reused_expires = schedule_response('BAINER', day)
+        self.assertLessEqual(reused_expires, expires)
+        self.assertGreater(reused_expires, clock.return_value)
         self.assertEqual(same, body)
         self.assertIn('max-age=10, s-maxage=0', policy)
         request.assert_called_once()

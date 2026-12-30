@@ -12,14 +12,16 @@ Open http://127.0.0.1:8000 in a browser. Use PORT to change the port. This is a 
 
 Choose one or several buildings, a date and a time range, then check availability. No building selection searches all supported buildings. Search text narrows the checkbox list. Checkboxes filter the rooms. Changing the date or time returns to the directory until you check again.
 
-Results appear as each building responds. Searches check up to five buildings at once, starting with the most matching classrooms. The browser allows six seconds per request and fifteen seconds for the full search. Missing schedules are excluded. Retry a partial search to check again. Successful daily schedules can be reused for up to one minute in the browser, within the five-minute freshness window.
+The visible directory starts preloading matching building schedules after 300 ms. Preloading skips offline, data saver and 2G connections when the browser reports them. A search uses completed schedules and joins requests already in progress. The tab keeps up to 90 daily schedules by date and building. Changing the time can reuse a full day until the original five-minute deadline in `X-Schedule-Expires`. Failed lookups are never cached.
+
+Results appear as each building responds. Searches check up to five buildings at once, starting with the most matching classrooms. The browser allows six seconds per request and fifteen seconds for the full search. Missing schedules are excluded. Retry a partial search to check again.
 
 ## Data
 
 - The [Registrar](https://registrar.ucdavis.edu/faculty-staff/classroom/ga) provides room names, capacity, seating and official links. With curl installed, to refresh public/rooms.json, install beautifulsoup4 and run python catalog.py from this folder. Check the building code mapping against the CES form when adding buildings.
 - [CES single date search](https://ces.ucdavis.edu/search-single) provides schedules. Each Python process requests up to five building schedules at a time, accepts gzip compression, and caches results for five minutes. Times are Pacific, starting at 5 AM, in 15-minute increments. Every slot from start up to but excluding end must be marked white. Access and actual occupancy are not guaranteed.
 - Rooms without a match are excluded from availability and counted separately. Cruess Hall, Edwards Family Athletics Center and Shields lack a mapped CES building. TLC 1211 was also absent from the tested schedule. Coverage can change by date. This relies on public HTML, so changes to the CES grid may require parser updates.
-- Run python -m unittest to check parser behavior with synthetic data. No network required for unit tests.
+- Run `python -m unittest` to test the parser and cache headers. Run `node --test test_schedules.mjs` with Node 22 or newer to check preloading, cancellation, expiry and retries. Both suites run offline.
 
 ## Deployment
 

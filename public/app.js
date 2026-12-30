@@ -1,7 +1,9 @@
+import {fetchJSON,Schedules,SEARCH_MS} from './schedules.mjs';
+
 const $ = id => document.getElementById(id);
 const selected = new Set();
-const MAX_REQUESTS=5, REQUEST_MS=6000, SEARCH_MS=15000;
-let rooms=[], run=null;
+const schedules=new Schedules();
+let rooms=[], run=null, cancelled=false, warmCodes=[];
 const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
 $('day').value=$('day').min=today;
 function time(i){
@@ -28,7 +30,7 @@ function element(tag,text){
 function toggle(name){
   if(selected.has(name)) selected.delete(name); else selected.add(name);
   buildings();
-  render();
+  applyFilters();
 }
 function buildings(){
   const list=$('buildings');
@@ -51,6 +53,17 @@ function buildings(){
 }
 function matching(){
   return rooms.filter(r=>(!selected.size||selected.has(r.building))&&r.seats>=+$('min').value&&(!$('seat').value||r.seat===$('seat').value));
+}
+function applyFilters(){
+  // A tab may have been left open past the deadline between filter changes.
+  if(run){
+    for(const [code,data] of run.data){
+      if(!data || schedules.get(run.day,code)) continue;
+      run.data.delete(code);
+      for(const room of run.rows.keys()) if(room.code===code) run.rows.delete(room);
+    }
+  }
+  render();
 }
 function roomRow(room,detail){
   const {building,number,seats,seat,url}=room;
@@ -78,6 +91,17 @@ function render(){
   if(by!=='name') visible.sort((a,b)=>by==='large'?b.seats-a.seats:a.seats-b.seats);
   const results=$('results');
   const codes=new Map();
+  for(const {code} of visible){
+    if(code) codes.set(code,(codes.get(code)||0)+1);
+  }
+  const ordered=[...codes.keys()].sort((a,b)=>codes.get(b)-codes.get(a));
+  if(run){
+    for(const code of ordered){
+      if(run.data.has(code)) continue;
+      const data=schedules.get(run.day,code);
+      if(data) run.data.set(code,data);
+    }
+  }
   if(!run) results.replaceChildren();
   $('heading').textContent=run?'Available classrooms':'Classroom directory';
   let count=0,unknown=0;
@@ -86,7 +110,6 @@ function render(){
     const {building,code,number}=room;
     let detail='';
     if(run){
-      if(code) codes.set(code,(codes.get(code)||0)+1);
       if(code&&!run.data.has(code)) continue;
       const slots=run.data.get(code)?.[number];
       if(typeof slots!=='string'||!/^[01]{76}$/.test(slots)){unknown++;missing.add(building);continue}
@@ -102,8 +125,8 @@ function render(){
     count++;
   }
   while(results.children.length>count) results.lastElementChild.remove();
-  const pending=[...codes.keys()].filter(code=>!run.data.has(code));
-  const failed=[...codes.keys()].filter(code=>run.data.get(code)===null);
+  const pending=run ? ordered.filter(code=>!run.data.has(code)) : [];
+  const failed=run ? ordered.filter(code=>run.data.get(code)===null) : [];
   let status=count+' room'+(count===1?'':'s');
   if(!run) status+=' · Check availability to see open time slots.';
   else{
@@ -130,34 +153,28 @@ function render(){
     $('loading-status').textContent=codes.size===1
       ? 'Checking schedule…' : done+' of '+codes.size+' buildings checked';
   }
-  if(run) load(run,codes,pending);
-}
-async function fetchJSON(url,controller){
-  const timer=setTimeout(()=>controller.abort(),REQUEST_MS);
-  try{
-    const response=await fetch(url,{signal:controller.signal});
-    return response.ok ? await response.json() : null;
-  }catch{
-    return null;
-  }finally{
-    clearTimeout(timer);
+  if(run) load(run,pending);
+  else{
+    warmCodes=ordered;
+    preload();
   }
+}
+function preload(){
+  const connection=navigator.connection;
+  if(cancelled || document.hidden || navigator.onLine===false || !$('day').validity.valid ||
+      connection?.saveData || ['slow-2g','2g'].includes(connection?.effectiveType)){
+    schedules.stop();
+    return;
+  }
+  schedules.load($('day').value,warmCodes);
 }
 function stop(search){
   clearTimeout(search.timer);
   search.timer=null;
-  for(const controller of search.active.values()) controller.abort();
-  search.active.clear();
+  schedules.stop();
 }
-function load(search,codes,pending){
+function load(search,pending){
   if(!pending.length){stop(search);return}
-  // Filters stay usable during a search. Drop requests that no longer match.
-  for(const [code,controller] of search.active){
-    if(!codes.has(code)){
-      search.active.delete(code);
-      controller.abort();
-    }
-  }
   // Bound the entire queue, including buildings that haven't started yet.
   search.timer ??= setTimeout(()=>{
     if(run!==search) return;
@@ -167,47 +184,42 @@ function load(search,codes,pending){
     }
     render();
   },SEARCH_MS);
-  // Start with buildings that can return the most matching classrooms.
-  pending.sort((a,b)=>codes.get(b)-codes.get(a));
-  for(const code of pending){
-    if(search.active.size>=MAX_REQUESTS) break;
-    if(search.active.has(code)) continue;
-    const controller=new AbortController();
-    search.active.set(code,controller);
-    const params=new URLSearchParams({building:code,date:search.day});
-    fetchJSON('/api/schedule?'+params,controller).then(data=>{
-      if(run!==search || search.active.get(code)!==controller) return;
-      search.active.delete(code);
-      search.data.set(code,data);
-      render();
-    });
-  }
+  schedules.load(search.day,pending,(code,data)=>{
+    if(run!==search) return;
+    search.data.set(code,data);
+    render();
+  });
 }
-function invalidate(){
-  if(run) stop(run);
+function invalidate(cancel=false){
+  if(run) clearTimeout(run.timer);
+  cancelled=cancel;
   run=null;sync();render();
 }
-$('cancel').onclick=invalidate;
+$('cancel').onclick=()=>invalidate(true);
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && !$('loading').hidden) invalidate();
+  if(e.key==='Escape' && !$('loading').hidden) invalidate(true);
 });
-$('search').oninput=invalidate;
+document.addEventListener('visibilitychange',()=>{
+  if(!run) preload();
+});
+$('search').oninput=()=>invalidate();
 $('search').onsubmit=e=>{
   e.preventDefault();
   if(!rooms.length) return;
-  if(run) stop(run);
+  if(run) clearTimeout(run.timer);
+  cancelled=false;
   run={day:$('day').value,from:+$('start').value,to:+$('end').value,
-    data:new Map(),rows:new Map(),active:new Map(),timer:null};
+    data:new Map(),rows:new Map(),timer:null};
   render();
 };
 $('query').oninput=buildings;
-for(const id of ['min','seat','sort']) $(id).oninput=render;
-$('clear').onclick=()=>{selected.clear();$('query').value='';buildings();render()};
+for(const id of ['min','seat','sort']) $(id).oninput=applyFilters;
+$('clear').onclick=()=>{selected.clear();$('query').value='';buildings();applyFilters()};
 $('reset').onclick=()=>{$('min').value=$('seat').value='';$('clear').click()};
 async function loadDirectory(){
   $('retry').hidden=true;
   $('status').textContent='Loading rooms…';
-  const data=await fetchJSON('/rooms.json',new AbortController());
+  const data=(await fetchJSON('/rooms.json'))?.data;
   if(!Array.isArray(data)||!data.length){
     $('status').textContent='Couldn’t load rooms. Retry or browse classrooms by building.';
     $('retry').textContent='Retry directory';

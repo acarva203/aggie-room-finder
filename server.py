@@ -66,7 +66,8 @@ def schedule_response(code, day):
     # edge cache serves its last fresh copy just before it expires.
     browser = min(60, remaining)
     policy = f'public, max-age={browser}, s-maxage={remaining - browser}, must-revalidate'
-    return json.dumps(rows).encode(), policy
+    # Keep the original deadline when a browser or CDN replays this response.
+    return json.dumps(rows).encode(), policy, int(time.time()) + remaining
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
@@ -83,12 +84,13 @@ class Handler(SimpleHTTPRequestHandler):
         except (KeyError,ValueError):
             return self.send_error(400)
         try:
-            data, policy = schedule_response(code, day)
+            data, policy, expires = schedule_response(code, day)
         except (ValueError,OSError):
             return self.send_error(502)
         self.send_response(200)
         self.send_header('Content-Type','application/json')
         self.send_header('Cache-Control',policy)
+        self.send_header('X-Schedule-Expires',str(expires))
         self.end_headers()
         self.wfile.write(data)
 
