@@ -1,7 +1,7 @@
 # UC Davis classroom directory
 
 Browse 149 UC Davis classrooms in 32 buildings by room number, capacity and seating type.
-Room details come from the [Registrar](https://registrar.ucdavis.edu/faculty-staff/classroom/ga). [Check availability](https://open-rooms-eta.vercel.app/) for a specific date and time. This directory does not show current vacancies.
+Room details come from the [Registrar](https://registrar.ucdavis.edu/faculty-staff/classroom/ga). [Check availability with Aggie Room Finder](https://aggie-room-finder.vercel.app/) for a specific date and time. This directory does not show current vacancies.
 
 ## Bainer Hall
 

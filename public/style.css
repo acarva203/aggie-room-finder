@@ -24,7 +24,6 @@ body:has(#loading[open]){overflow:hidden}
 #theme:hover{background:#ffffff18}
 #theme:focus-visible{outline:3px solid #ffcb47;outline-offset:3px}
 [data-theme=light] .sun,[data-theme=dark] .moon{display:none}
-@media(max-width:380px){nav,nav strong{gap:5px}nav strong{font-size:18px}nav a{font-size:11px}}
 [data-theme=dark]{
   color-scheme:dark;
   --panel:#142638;
@@ -42,10 +41,17 @@ body:has(#loading[open]){overflow:hidden}
 [data-theme=dark] :is(.row span:nth-child(3),#tags button){background:#233e56}
 [data-theme=dark] .row small{color:#78e4bc}
 [data-theme=dark] #progress,[data-theme=dark] #progress::-webkit-progress-bar{background:#32495f}
+header h1{max-width:56%;text-wrap:balance}
 header p{max-width:56%}
+@media(max-width:800px){header h1{max-width:100%}}
 @media(max-width:620px){h1{font-size:clamp(24px,7.5vw,30px)}}
-@media(max-width:410px){nav,nav strong{gap:5px}nav strong{font-size:17px}nav a{font-size:11px}}
-@media(max-width:350px){nav a:after{display:none}nav strong{font-size:15px}}
+@media(max-width:470px){
+  nav,nav strong{gap:5px}
+  nav strong{font-size:clamp(15px,4.5vw,21px)}
+  nav strong svg{width:24px}
+  nav a{font-size:11px}
+}
+@media(max-width:380px){nav a:after{display:none}}
 
 .guides,.jump{display:flex;gap:8px 18px;flex-wrap:wrap;margin:12px 0;font-size:14px}
 .guides a,#questions a,.directory a{color:#185d90;text-underline-offset:3px}

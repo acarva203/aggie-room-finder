@@ -1,15 +1,15 @@
-# Open Rooms — UC Davis Room Finder
+# Aggie Room Finder
 
-> Students can use Open Rooms to look up UC Davis classroom availability for studying or group meetings. This independent tool shows scheduled gaps at the University of California, Davis. It lets students filter by date, time, building, capacity and seating type.
+> Students can use Aggie Room Finder to look up UC Davis classroom availability for studying or group meetings. This independent tool shows scheduled gaps at the University of California, Davis. It lets students filter by date, time, building, capacity and seating type.
 
 All times are Pacific. Availability is based on published schedules in 15-minute intervals. Schedules may be cached for five minutes. A gap does not guarantee access, actual vacancy or a reservation. Rooms with unverified schedules are excluded from availability results. The directory alone cannot answer which rooms are free right now.
 
 ## Find a classroom
 
-- [UC Davis Room Finder](https://open-rooms-eta.vercel.app/): Choose a date and time range, optionally select buildings, then check availability.
-- [Classroom directory](https://open-rooms-eta.vercel.app/classrooms.md): Room numbers, building names, seating types, capacities and links to the Registrar, in Markdown.
-- [Browse by building](https://open-rooms-eta.vercel.app/classrooms.html): Browse classroom photos where available and follow building links to filter the room finder.
-- [Common questions](https://open-rooms-eta.vercel.app/#questions): Schedule interpretation, missing rooms and reservations.
+- [Aggie Room Finder](https://aggie-room-finder.vercel.app/) lets students choose a date and time range, optionally select buildings, then check availability.
+- [Classroom directory](https://aggie-room-finder.vercel.app/classrooms.md): Room numbers, building names, seating types, capacities and links to the Registrar, in Markdown.
+- [Browse by building](https://aggie-room-finder.vercel.app/classrooms.html): Browse classroom photos where available and follow building links to filter the room finder.
+- [Common questions](https://aggie-room-finder.vercel.app/#questions): Schedule interpretation, missing rooms and reservations.
 
 ## Official UC Davis sources
 

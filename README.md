@@ -1,7 +1,7 @@
-# open-rooms
-Find empty classrooms @ uc davis whether ur a club leader, organizer or student who wants some quiet space. 
+# Aggie Room Finder
+[Find empty classrooms at UC Davis](https://aggie-room-finder.vercel.app/) for studying, group projects and club meetings.
 
-## UC Davis Room Finder
+## Run locally
 
 Standalone classroom search for UC Davis. Run with Python 3.12 installed.
 
@@ -21,7 +21,7 @@ Choose one or several buildings, a date and a time range, then check availabilit
 
 ## Deployment
 
-Vercel builds the `open-rooms` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs the schedule endpoint at `/api/schedule`.
+Vercel builds the `aggie-room-finder` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs the schedule endpoint at `/api/schedule`.
 
 ## Search and directory pages
 

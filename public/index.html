@@ -5,37 +5,36 @@
 <meta name="google-site-verification" content="VLfuBHEt-4Mt0RKV6MIOwIauimUlWwl6pBoULYlPFBs" />
 <meta name="google-site-verification" content="UMsHcey-riQMdxXqK6sUm-HnjPJs8tTwZITvvooyjxw" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UC Davis Classroom Availability &amp; Room Finder | Open Rooms</title>
+<title>UC Davis Classroom Availability | Aggie Room Finder</title>
 <meta name="description" content="Look up UC Davis classroom availability by date and time. Find empty classrooms for studying or group meetings, filter by building and view room photos.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://open-rooms-eta.vercel.app/">
+<link rel="canonical" href="https://aggie-room-finder.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Open Rooms">
-<meta property="og:title" content="UC Davis Classroom Availability &amp; Room Finder | Open Rooms">
+<meta property="og:site_name" content="Aggie Room Finder">
+<meta property="og:title" content="UC Davis Classroom Availability | Aggie Room Finder">
 <meta property="og:description" content="Look up UC Davis classroom availability, filter by building and seating type, and view classroom photos.">
-<meta property="og:url" content="https://open-rooms-eta.vercel.app/">
+<meta property="og:url" content="https://aggie-room-finder.vercel.app/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Open Rooms",
-  "alternateName": "UC Davis Room Finder",
+  "name": "Aggie Room Finder",
   "description": "Look up UC Davis classroom availability by date, time and building, and compare classroom photos and seating capacity.",
-  "url": "https://open-rooms-eta.vercel.app/"
+  "url": "https://aggie-room-finder.vercel.app/"
 }
 </script>
 <script src="theme.js"></script><link rel="stylesheet" href="style.css"><script defer src="photos.js"></script><script defer src="app.js"></script></head>
 <body>
 <header><div class="wrap">
-<nav><strong><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffcc53" stroke-width="3"><path d="M4 28V5h15v23M19 5l8 4v19H2M14 16v3"/></svg>Open Rooms</strong><span>UC DAVIS</span><a href="https://ces.ucdavis.edu/search-single" target="_blank" rel="noopener">Campus schedule</a>
+<nav><strong><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffcc53" stroke-width="3"><path d="M4 28V5h15v23M19 5l8 4v19H2M14 16v3"/></svg>Aggie Room Finder</strong><span>UC DAVIS</span><a href="https://ces.ucdavis.edu/search-single" target="_blank" rel="noopener">Campus schedule</a>
 <button id="theme" type="button" aria-label="Dark mode">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
 </svg></button></nav>
-<h1>UC Davis Room Finder</h1><p>Look up UC Davis classroom availability by date and time.</p>
+<h1>Find Empty Classrooms at UC Davis</h1><p>Look up UC Davis classroom availability by date and time.</p>
 <form id="search">
 <label>Date<input type="date" id="day" required></label>
 <label>Start<select id="start"></select></label>
@@ -62,15 +61,15 @@
 <section id="questions" class="wrap">
 <h2>Finding a classroom at UC Davis</h2>
 <details open><summary>How do I look up UC Davis classroom availability?</summary>
-<p>Use Open Rooms to find empty classrooms at UC Davis. Choose a date and a start and end time in Pacific time. Select one or more buildings, or leave all unchecked to search campus. Select <strong>Check availability</strong> to find rooms with no scheduled event during the entire time you chose.</p></details>
+<p>Choose a date and a start and end time in Pacific time. Select one or more buildings, or leave all unchecked to search campus. Select <strong>Check availability</strong> to find rooms with no scheduled event during the entire time you chose.</p></details>
 <details><summary>Which classrooms work for group study?</summary>
 <p>Enter your group size under Minimum seats and choose Movable seating if you want to rearrange chairs. For example, <a href="/classrooms.html#bainer-hall">Bainer Hall 1060</a> seats 45 and has movable seating. Check the schedule before you go.</p></details>
 <details><summary>Does “free until” mean the room is unlocked?</summary>
-<p>No. It marks the next blocked 15-minute interval on the published schedule, or midnight if no later block is shown. A room may be locked or already in use. Open Rooms does not track occupancy.</p></details>
+<p>No. It marks the next blocked 15-minute interval on the published schedule, or midnight if no later block is shown. A room may be locked or already in use. Aggie Room Finder does not track occupancy.</p></details>
 <details><summary>Where does the data come from, and why are some rooms missing?</summary>
-<p>The <a href="https://registrar.ucdavis.edu/faculty-staff/classroom/ga">UC Davis Registrar</a> lists classroom features. Open Rooms checks <a href="https://ces.ucdavis.edu/search-single">Conference and Event Services schedules</a> and may reuse them for five minutes. If a room has no matching schedule or a lookup fails, it stays in the directory but is excluded from availability results.</p></details>
+<p>The <a href="https://registrar.ucdavis.edu/faculty-staff/classroom/ga">UC Davis Registrar</a> lists classroom features. Aggie Room Finder checks <a href="https://ces.ucdavis.edu/search-single">Conference and Event Services schedules</a> and may reuse them for five minutes. If a room has no matching schedule or a lookup fails, it stays in the directory but is excluded from availability results.</p></details>
 <details><summary>Can I reserve a classroom for a club meeting?</summary>
-<p>Open Rooms only checks schedules. For a reservation, contact <a href="https://ces.ucdavis.edu/">UC Davis Conference and Event Services</a> or the department that manages the room.</p></details>
+<p>Aggie Room Finder only checks schedules. For a reservation, contact <a href="https://ces.ucdavis.edu/">UC Davis Conference and Event Services</a> or the department that manages the room.</p></details>
 </section>
 <footer class="wrap">Independent student tool · Pacific time · <a href="https://registrar.ucdavis.edu/faculty-staff/classroom/ga">Registrar directory</a> · CES schedules may be cached for 5 minutes. An open time slot doesn’t guarantee access or reserve a room.</footer>
 <dialog id="loading" aria-labelledby="loading-title" aria-describedby="loading-status">

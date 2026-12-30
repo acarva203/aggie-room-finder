@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://open-rooms-eta.vercel.app/sitemap.xml
+Sitemap: https://aggie-room-finder.vercel.app/sitemap.xml

@@ -7,7 +7,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 PUBLIC = Path(__file__).parent / 'public'
-ROOT = 'https://open-rooms-eta.vercel.app/'
+ROOT = 'https://aggie-room-finder.vercel.app/'
+SITE_NAME = 'Aggie Room Finder'
 SOURCE = 'https://registrar.ucdavis.edu/faculty-staff/classroom/ga'
 
 
@@ -16,13 +17,13 @@ def build():
     groups = defaultdict(list)
     for room in rooms:
         groups[room['building']].append(room)
-    title = 'UC Davis Classroom Directory by Building | Open Rooms'
+    title = f'UC Davis Classroom Directory by Building | {SITE_NAME}'
     intro = (f'Browse {len(rooms)} UC Davis classrooms in {len(groups)} buildings '
              'by room number, capacity and seating type.')
     links, sections = [], []
     md = ['# UC Davis classroom directory', '', intro,
           f'Room details come from the [Registrar]({SOURCE}). '
-          f'[Check availability]({ROOT}) for a specific date and time. '
+          f'[Check availability with {SITE_NAME}]({ROOT}) for a specific date and time. '
           'This directory does not show current vacancies.', '']
     for name, entries in sorted(groups.items()):
         slug = re.sub('[^a-z0-9]+', '-', name.lower()).strip('-')
@@ -44,7 +45,7 @@ def build():
             md.append(f'| [{number}]({url}) | {seats} | {seat} |')
         md.append('')
         action = (f'<a href="/#building={quote(name)}">Check availability in {escape(name)}</a>'
-                  if entries[0]['code'] else 'Schedule unavailable in Open Rooms.')
+                  if entries[0]['code'] else f'Schedule unavailable in {SITE_NAME}.')
         sections.extend([f'<section id="{slug}"><h2>{escape(label)}</h2>',
                          f'<p>{action} · <a href="#buildings">All buildings</a></p>',
                          f'<table aria-label="{escape(label)} classrooms"><thead><tr>'
@@ -52,7 +53,7 @@ def build():
                          *rows, '</tbody></table></section>'])
     schema = {'@context':'https://schema.org','@type':'CollectionPage','name':title,
               'url':ROOT+'classrooms.html','description':intro,'isBasedOn':SOURCE,
-              'isPartOf':{'@type':'WebSite','name':'Open Rooms','url':ROOT}}
+              'isPartOf':{'@type':'WebSite','name':SITE_NAME,'url':ROOT}}
     html = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -67,7 +68,7 @@ def build():
 <script type="application/ld+json">{json.dumps(schema)}</script>
 </head><body>
 <main class="wrap directory">
-<a href="/">← Open Rooms · UC Davis Room Finder</a>
+<a href="/">← {SITE_NAME}</a>
 <h1>UC Davis classroom directory</h1>
 <p>{intro} Select a room number for details from the <a href="{SOURCE}">Registrar</a>.
 These listings show classroom features. <a href="/">Check the schedule</a> for availability.</p>
