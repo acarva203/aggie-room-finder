@@ -12,6 +12,8 @@ Open http://127.0.0.1:8000 in a browser. Use PORT to change the port. This is a 
 
 Choose one or several buildings, a date and a time range, then check availability. No building selection searches all supported buildings. Search text narrows the checkbox list. Checkboxes filter the rooms. Changing the date or time returns to the directory until you check again.
 
+Results appear as each building responds. Searches check up to three buildings at once, starting with the most matching classrooms. The browser allows six seconds per request and fifteen seconds for the full search. Missing schedules are excluded. Retry a partial search to check again. Successful daily schedules can be reused for up to one minute in the browser, within the five-minute freshness window.
+
 ## Data
 
 - The [Registrar](https://registrar.ucdavis.edu/faculty-staff/classroom/ga) provides room names, capacity, seating and official links. With curl installed, to refresh public/rooms.json, install beautifulsoup4 and run python catalog.py from this folder. Check the building code mapping against the CES form when adding buildings.

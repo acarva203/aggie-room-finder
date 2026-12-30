@@ -8,6 +8,7 @@
 <title>UC Davis Classroom Availability | Aggie Room Finder</title>
 <meta name="description" content="Look up UC Davis classroom availability by date and time. Find empty classrooms for studying or group meetings, filter by building and view room photos.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/rooms.json" as="fetch" crossorigin>
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://aggie-room-finder.vercel.app/">
@@ -39,7 +40,7 @@
 <label>Date<input type="date" id="day" required></label>
 <label>Start<select id="start"></select></label>
 <label>End<select id="end"></select></label>
-<button id="go">Check availability <span>→</span></button>
+<button id="go" disabled>Check availability <span>→</span></button>
 </form></div></header>
 <main class="wrap">
 <aside>
@@ -55,6 +56,14 @@
 <div class="guides"><a href="/classrooms.html">Browse classrooms by building</a><a href="#questions">How it works</a></div>
 <noscript>Use the building directory for room details. To check times without JavaScript, use the <a href="https://ces.ucdavis.edu/search-single">UC Davis schedule</a>.</noscript>
 <div id="tags"></div><p id="status" role="status">Loading rooms…</p>
+<div id="loading" hidden>
+  <div class="line">
+    <span id="loading-status"></span>
+    <button id="cancel" type="button">Cancel search</button>
+  </div>
+  <progress id="progress" aria-label="Building schedules checked"></progress>
+</div>
+<button id="retry" type="button" hidden>Retry</button>
 <div id="results"></div>
 </section>
 </main>
@@ -72,11 +81,4 @@
 <p>Aggie Room Finder only checks schedules. For a reservation, contact <a href="https://ces.ucdavis.edu/">UC Davis Conference and Event Services</a> or the department that manages the room.</p></details>
 </section>
 <footer class="wrap">Independent student tool · Pacific time · <a href="https://registrar.ucdavis.edu/faculty-staff/classroom/ga">Registrar directory</a> · CES schedules may be cached for 5 minutes. An open time slot doesn’t guarantee access or reserve a room.</footer>
-<dialog id="loading" aria-labelledby="loading-title" aria-describedby="loading-status">
-  <img src="campus.svg" width="245" height="90" alt="">
-  <h2 id="loading-title">Checking availability…</h2>
-  <progress id="progress" aria-label="Building schedules checked"></progress>
-  <p id="loading-status" role="status"></p>
-  <button id="cancel" type="button">Cancel search</button>
-</dialog>
 </body></html>

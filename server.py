@@ -11,6 +11,7 @@ CES = 'https://ces-apps.ucdavis.edu/Public/plan/space/spaceAvail2.cfm'
 cache = {}
 locks = {code: threading.Lock() for code in CODES}
 limit = threading.Semaphore(3)
+FRESH_SECONDS = 300
 
 def parse(html, day):
     stamp = f"{day:%B} {day.day}, {day.year}"
@@ -35,18 +36,29 @@ def parse(html, day):
     return rows
 
 def schedule(code,day):
+    """Return a full day's slots and their remaining freshness in seconds."""
     with locks[code]:
         old = cache.get(code)
-        if old and old[0]==day and time.monotonic()-old[1]<300:
-            return old[2]
+        if old and old[0]==day:
+            remaining = int(FRESH_SECONDS - (time.monotonic() - old[1]))
+            if remaining > 0:
+                return old[2], remaining
         body=urlencode(dict(bldgid=code,roomid='',date=day.strftime('%Y%m%d'),getDate=day.strftime('%m/%d/%Y')))
         with limit:
             req=urllib.request.Request(CES,body.encode(),headers={"User-Agent":"OpenSeat/1.0 (UC Davis classroom directory)"})
-            with urllib.request.urlopen(req,timeout=18) as response:
+            with urllib.request.urlopen(req,timeout=5) as response:
                 raw=response.read()
         rows=parse(raw.decode(errors='replace'),day)
         cache[code]=(day,time.monotonic(),rows)
-        return rows
+        return rows, FRESH_SECONDS
+
+def schedule_response(code, day):
+    rows, remaining = schedule(code, day)
+    # Reserve up to a minute for repeat lookups in the browser, even if the
+    # edge cache serves its last fresh copy just before it expires.
+    browser = min(60, remaining)
+    policy = f'public, max-age={browser}, s-maxage={remaining - browser}, must-revalidate'
+    return json.dumps(rows).encode(), policy
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
@@ -63,12 +75,12 @@ class Handler(SimpleHTTPRequestHandler):
         except (KeyError,ValueError):
             return self.send_error(400)
         try:
-            data=json.dumps(schedule(code,day)).encode()
+            data, policy = schedule_response(code, day)
         except (ValueError,OSError):
             return self.send_error(502)
         self.send_response(200)
         self.send_header('Content-Type','application/json')
-        self.send_header('Cache-Control','no-store')
+        self.send_header('Cache-Control',policy)
         self.end_headers()
         self.wfile.write(data)
 

@@ -1,6 +1,8 @@
+import json
 import unittest
+from unittest.mock import patch
 from datetime import date
-from server import parse
+from server import cache, parse, schedule_response
 day=date(2027,1,6)
 def sample(name='1060 BAINER',length=76):
     header='January 6, 2027 5<br>&nbsp;am<tr class="dataRows"><a href="#">'+name+'</a>'
@@ -15,3 +17,24 @@ class ScheduleTests(unittest.TestCase):
         with self.assertRaises(ValueError): parse(sample(length=75),day)
         with self.assertRaises(ValueError): parse(sample(),date(2027,1,7))
         self.assertIsNone(parse(sample()+sample(),day)['1060'])
+
+    @patch.dict(cache, clear=True)
+    @patch('server.urllib.request.urlopen')
+    @patch('server.time.monotonic')
+    def test_reuse_does_not_extend_freshness(self, now, request):
+        request.return_value.__enter__.return_value.read.return_value = sample().encode()
+        now.return_value = 0
+        body, policy = schedule_response('BAINER', day)
+        self.assertEqual(json.loads(body), {'1060': '1000'*19})
+        self.assertIn('max-age=60, s-maxage=240', policy)
+        now.return_value = 289.2
+        same, policy = schedule_response('BAINER', day)
+        self.assertEqual(same, body)
+        self.assertIn('max-age=10, s-maxage=0', policy)
+        request.assert_called_once()
+        request.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            schedule_response('BAINER', date(2027,1,7))
+        now.return_value = 300
+        with self.assertRaises(TimeoutError):
+            schedule_response('BAINER', day)

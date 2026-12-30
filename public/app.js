@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 const selected = new Set();
+const MAX_REQUESTS=3, REQUEST_MS=6000, SEARCH_MS=15000;
 let rooms=[], run=null;
 const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
 $('day').value=$('day').min=today;
@@ -51,7 +52,21 @@ function buildings(){
 function matching(){
   return rooms.filter(r=>(!selected.size||selected.has(r.building))&&r.seats>=+$('min').value&&(!$('seat').value||r.seat===$('seat').value));
 }
+function roomRow(room,detail){
+  const {building,number,seats,seat,url}=room;
+  const row=document.createElement('div');
+  row.className='row';
+  const title=element('b',building+' '+number);
+  if(detail) title.append(element('small',detail));
+  const link=element('a','Details');
+  link.href=url;link.target='_blank';link.rel='noopener';
+  link.setAttribute('aria-label','Room details for '+title.firstChild.textContent);
+  row.append(title,element('span',seats+' seats'),element('span',seat),link);
+  if(room.photos?.length) row.insertBefore(photoToggle(building+' '+number,room.photos,row),link);
+  return row;
+}
 function render(){
+  if(!rooms.length) return;
   $('tags').replaceChildren();
   for(const name of selected){
     const tag=element('button',name+' ×');
@@ -61,104 +76,148 @@ function render(){
   const by=$('sort').value;
   const visible=matching();
   if(by!=='name') visible.sort((a,b)=>by==='large'?b.seats-a.seats:a.seats-b.seats);
-  $('results').replaceChildren();
+  const results=$('results');
+  const codes=new Map();
+  if(!run) results.replaceChildren();
   $('heading').textContent=run?'Available classrooms':'Classroom directory';
-  let count=0,pending=0,unknown=0;
+  let count=0,unknown=0;
   const missing=new Set();
   for(const room of visible){
-    const {building,code,number,seats,seat,url}=room;
+    const {building,code,number}=room;
     let detail='';
     if(run){
-      if(code&&!run.data.has(code)){pending++;continue}
+      if(code) codes.set(code,(codes.get(code)||0)+1);
+      if(code&&!run.data.has(code)) continue;
       const slots=run.data.get(code)?.[number];
-      if(!slots){unknown++;missing.add(building);continue}
+      if(typeof slots!=='string'||!/^[01]{76}$/.test(slots)){unknown++;missing.add(building);continue}
       if(slots.slice(run.from,run.to).includes('0'))continue;
       const busy=slots.indexOf('0',run.to);
       detail='Free until '+time(busy<0?76:busy);
     }
-    const row=document.createElement('div');
-    row.className='row';
-    const title=element('b',building+' '+number);
-    if(detail) title.append(element('small',detail));
-    const link=element('a','Details');
-    link.href=url;link.target='_blank';link.rel='noopener';
-    link.setAttribute('aria-label','Room details for '+title.firstChild.textContent);
-    row.append(title,element('span',seats+' seats'),element('span',seat),link);
-    if(room.photos?.length) row.insertBefore(photoToggle(building+" "+number,room.photos,row),link);
-    $('results').append(row);
+    // Keep existing rows (and their open photos) in place as schedules arrive.
+    const row=run?.rows.get(room) || roomRow(room,detail);
+    if(run) run.rows.set(room,row);
+    const current=results.children[count];
+    if(row!==current) results.insertBefore(row,current||null);
     count++;
   }
+  while(results.children.length>count) results.lastElementChild.remove();
+  const pending=[...codes.keys()].filter(code=>!run.data.has(code));
+  const failed=[...codes.keys()].filter(code=>run.data.get(code)===null);
   let status=count+' room'+(count===1?'':'s');
   if(!run) status+=' · Check availability to see open time slots.';
   else{
+    if(pending.length) status=count ? status+' so far' : 'Looking for rooms…';
     status+=' · '+time(run.from)+' – '+time(run.to);
-    if(pending) status+=' · Checking '+pending+' rooms…';
-    if(unknown) status+=' · '+unknown+' unverified and excluded ('+[...missing].join(', ')+').';
-    if(!count&&!pending) status+=' Try a different time or change filters.';
+    if(unknown){
+      status+=' · '+unknown+' unverified and excluded';
+      if(missing.size<=4) status+=' ('+[...missing].join(', ')+')';
+      status+='.';
+    }
+    if(!pending.length && failed.length) status+=' Some schedules didn’t load.';
+    else if(!count&&!pending.length) status+=' Try a different time or change filters.';
   }
   $('status').textContent=status;
-  $('go').textContent=pending?'Checking…':'Check availability →';
-  $('go').disabled=!!pending;
-  const codes=new Set(visible.map(r=>r.code).filter(Boolean));
-  updateLoading(codes,pending);
-  if(run) load(run,codes);
-}
-let loadingTimer;
-function updateLoading(codes,pending){
-  const dialog=$('loading');
-  if(!pending){
-    clearTimeout(loadingTimer);
-    loadingTimer=undefined;
-    if(dialog.open) dialog.close();
-    return;
+  $('retry').hidden=!!pending.length || !failed.length;
+  $('retry').textContent='Retry search';
+  $('loading').hidden=!pending.length;
+  $('go').disabled=!!pending.length;
+  const done=codes.size-pending.length;
+  $('go').textContent=pending.length ? 'Checking '+done+'/'+codes.size+'…' : 'Check availability →';
+  if(pending.length){
+    $('progress').max=codes.size;
+    $('progress').value=done;
+    $('loading-status').textContent=codes.size===1
+      ? 'Checking schedule…' : done+' of '+codes.size+' buildings checked';
   }
-  const done=[...codes].filter(code=>run.data.has(code)).length;
-  $('progress').max=codes.size;
-  if(done) $('progress').value=done;
-  else $('progress').removeAttribute('value');
-  $('loading-status').textContent=codes.size===1
-    ? 'Looking up the building schedule'
-    : done+' of '+codes.size+' buildings checked';
-  if(loadingTimer===undefined){
-    loadingTimer=setTimeout(()=>dialog.showModal(),650);
+  if(run) load(run,codes,pending);
+}
+async function fetchJSON(url,controller){
+  const timer=setTimeout(()=>controller.abort(),REQUEST_MS);
+  try{
+    const response=await fetch(url,{signal:controller.signal});
+    return response.ok ? await response.json() : null;
+  }catch{
+    return null;
+  }finally{
+    clearTimeout(timer);
   }
 }
-$('cancel').onclick=invalidate;
-$('loading').oncancel=e=>{e.preventDefault();invalidate()};
-function load(search,codes){
-  for(const code of codes){
-    if(search.active>=3) break;
-    if(search.data.has(code)||search.loading.has(code))continue;
-    search.active++;
-    search.loading.add(code);
-    fetch('/api/schedule?building='+code+'&date='+search.day,{signal:search.controller.signal})
-      .then(res=>res.ok?res.json():null).catch(()=>null)
-      .then(data=>{
-        if(run!==search)return;
-        search.active--;
-        search.data.set(code,data);
-        render();
-      });
+function stop(search){
+  clearTimeout(search.timer);
+  search.timer=null;
+  for(const controller of search.active.values()) controller.abort();
+  search.active.clear();
+}
+function load(search,codes,pending){
+  if(!pending.length){stop(search);return}
+  // Filters stay usable during a search. Drop requests that no longer match.
+  for(const [code,controller] of search.active){
+    if(!codes.has(code)){
+      search.active.delete(code);
+      controller.abort();
+    }
+  }
+  // Bound the entire queue, including buildings that haven't started yet.
+  search.timer ??= setTimeout(()=>{
+    if(run!==search) return;
+    stop(search);
+    for(const {code} of matching()){
+      if(code&&!search.data.has(code)) search.data.set(code,null);
+    }
+    render();
+  },SEARCH_MS);
+  // Start with buildings that can return the most matching classrooms.
+  pending.sort((a,b)=>codes.get(b)-codes.get(a));
+  for(const code of pending){
+    if(search.active.size>=MAX_REQUESTS) break;
+    if(search.active.has(code)) continue;
+    const controller=new AbortController();
+    search.active.set(code,controller);
+    const params=new URLSearchParams({building:code,date:search.day});
+    fetchJSON('/api/schedule?'+params,controller).then(data=>{
+      if(run!==search || search.active.get(code)!==controller) return;
+      search.active.delete(code);
+      search.data.set(code,data);
+      render();
+    });
   }
 }
 function invalidate(){
-  run?.controller.abort();run=null;sync();render();
+  if(run) stop(run);
+  run=null;sync();render();
 }
+$('cancel').onclick=invalidate;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !$('loading').hidden) invalidate();
+});
 $('search').oninput=invalidate;
 $('search').onsubmit=e=>{
   e.preventDefault();
-  run?.controller.abort();
-  run={day:$('day').value,from:+$('start').value,to:+$('end').value,data:new Map(),loading:new Set(),active:0,controller:new AbortController()};
+  if(!rooms.length) return;
+  if(run) stop(run);
+  run={day:$('day').value,from:+$('start').value,to:+$('end').value,
+    data:new Map(),rows:new Map(),active:new Map(),timer:null};
   render();
 };
 $('query').oninput=buildings;
 for(const id of ['min','seat','sort']) $(id).oninput=render;
 $('clear').onclick=()=>{selected.clear();$('query').value='';buildings();render()};
 $('reset').onclick=()=>{$('min').value=$('seat').value='';$('clear').click()};
-fetch('rooms.json').then(r=>r.json()).then(data=>{
+async function loadDirectory(){
+  $('retry').hidden=true;
+  $('status').textContent='Loading rooms…';
+  const data=await fetchJSON('/rooms.json',new AbortController());
+  if(!Array.isArray(data)||!data.length){
+    $('status').textContent='Couldn’t load rooms. Retry or browse classrooms by building.';
+    $('retry').textContent='Retry directory';
+    $('retry').hidden=false;
+    return;
+  }
   const building=new URLSearchParams(location.hash.slice(1)).get('building');
   if(data.some(room=>room.building===building)) selected.add(building);
   rooms=data.sort((a,b)=>a.building.localeCompare(b.building)||a.number.localeCompare(b.number,'en',{numeric:true}));
   buildings();render();
-})
-.catch(()=>{$('status').textContent='Could not load the classroom directory. Reload to retry.'});
+}
+$('retry').onclick=()=>rooms.length ? $('search').requestSubmit() : loadDirectory();
+loadDirectory();

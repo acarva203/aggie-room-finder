@@ -1,8 +1,6 @@
 from http.server import BaseHTTPRequestHandler
-from server import schedule
-from server import CODES
+from server import CODES, schedule_response
 from datetime import date
-import json
 from urllib.parse import parse_qs, urlsplit
 
 class handler(BaseHTTPRequestHandler):
@@ -16,11 +14,11 @@ class handler(BaseHTTPRequestHandler):
         except (KeyError, ValueError):
             return self.send_error(400)
         try:
-            data = json.dumps(schedule(code, day)).encode()
+            data, policy = schedule_response(code, day)
         except (ValueError, OSError):
             return self.send_error(502)
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
-        self.send_header('Cache-Control', 'public, max-age=0, s-maxage=60')
+        self.send_header('Cache-Control', policy)
         self.end_headers()
         self.wfile.write(data)
