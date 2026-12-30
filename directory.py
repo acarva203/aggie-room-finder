@@ -9,6 +9,9 @@ from urllib.parse import quote
 PUBLIC = Path(__file__).parent / 'public'
 ROOT = 'https://aggie-room-finder.vercel.app/'
 SITE_NAME = 'Aggie Room Finder'
+PREVIEW = ROOT + 'aggie-room-finder.png'
+PREVIEW_ALT = (f'{SITE_NAME} — Find Empty Classrooms at UC Davis. '
+               'The campus water tower stands in front of a golden sun.')
 SOURCE = 'https://registrar.ucdavis.edu/faculty-staff/classroom/ga'
 
 
@@ -52,7 +55,7 @@ def build():
                          '<th>Room</th><th>Seats</th><th>Seating</th><th>Photos</th></tr></thead><tbody>',
                          *rows, '</tbody></table></section>'])
     schema = {'@context':'https://schema.org','@type':'CollectionPage','name':title,
-              'url':ROOT+'classrooms.html','description':intro,'isBasedOn':SOURCE,
+              'url':ROOT+'classrooms.html','description':intro,'isBasedOn':SOURCE,'image':PREVIEW,
               'isPartOf':{'@type':'WebSite','name':SITE_NAME,'url':ROOT}}
     html = f'''<!doctype html>
 <html lang="en"><head>
@@ -60,6 +63,19 @@ def build():
 <title>{title}</title>
 <meta name="description" content="{intro} See room details and check schedules.">
 <link rel="canonical" href="{ROOT}classrooms.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{intro} See room details and check schedules.">
+<meta property="og:url" content="{ROOT}classrooms.html">
+<meta property="og:image" content="{PREVIEW}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{PREVIEW_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{PREVIEW}">
+<meta name="twitter:image:alt" content="{PREVIEW_ALT}">
 <link rel="alternate" type="text/markdown" href="/classrooms.md">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <script defer src="/photos.js"></script>
