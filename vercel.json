@@ -3,6 +3,7 @@
   "regions": ["sfo1"],
   "outputDirectory": "public",
   "functions": {
-    "api/schedule.py": {"includeFiles": "public/rooms.json", "maxDuration": 30}
+    "api/schedule.py": {"includeFiles": "public/rooms.json", "maxDuration": 30},
+    "api/today.py": {"includeFiles": "public/rooms.json", "maxDuration": 15}
   }
 }

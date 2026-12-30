@@ -12,6 +12,13 @@ cache = {}
 locks = {code: threading.Lock() for code in CODES}
 limit = threading.Semaphore(5)
 FRESH_SECONDS = 300
+CES_HEADERS = {
+    "User-Agent":"OpenSeat/1.0 (UC Davis classroom directory)",
+    "Accept-Encoding":"gzip",
+}
+
+def ces_fields(code, day):
+    return dict(bldgid=code,roomid='',date=day.strftime('%Y%m%d'),getDate=day.strftime('%m/%d/%Y'))
 
 def parse(html, day):
     stamp = f"{day:%B} {day.day}, {day.year}"
@@ -43,12 +50,9 @@ def schedule(code,day):
             remaining = int(FRESH_SECONDS - (time.monotonic() - old[1]))
             if remaining > 0:
                 return old[2], remaining
-        body=urlencode(dict(bldgid=code,roomid='',date=day.strftime('%Y%m%d'),getDate=day.strftime('%m/%d/%Y')))
+        body=urlencode(ces_fields(code,day))
         with limit:
-            req=urllib.request.Request(CES,body.encode(),headers={
-                "User-Agent":"OpenSeat/1.0 (UC Davis classroom directory)",
-                "Accept-Encoding":"gzip",
-            })
+            req=urllib.request.Request(CES,body.encode(),headers=CES_HEADERS)
             with urllib.request.urlopen(req,timeout=5) as response:
                 raw=response.read()
                 if response.headers.get('Content-Encoding', '').lower() == 'gzip':
@@ -75,6 +79,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         url=urlsplit(self.path)
+        if url.path=="/api/today":
+            from campus import serve_today
+            return serve_today(self)
         if url.path!="/api/schedule": return super().do_GET()
         args=parse_qs(url.query)
         try:
