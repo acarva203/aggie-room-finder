@@ -172,3 +172,66 @@ test('leaving today cancels the snapshot and preserves the new date',async t=>{
   assert.deepEqual(queue.get(next,'A'),rows);
   assert.deepEqual(calls,['/api/today','/api/schedule?building=A&date='+next]);
 });
+
+const campusCodes=Array.from({length:29},(_,i)=>'B'+i);
+const fullCampus=data=>Object.fromEntries(campusCodes.map(code=>[code,data]));
+
+test('the rolling week shares one request per day across a DST change',async t=>{
+  const queue=new Schedules('2027-03-12');
+  const urls=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    urls.push(url);
+    const selected=new URL(url,'https://example.com').searchParams.get('date');
+    return snapshot(fullCampus(rows),selected);
+  });
+  for(let n=13;n<=19;n++){
+    const selected='2027-03-'+n;
+    await queue.load(selected,campusCodes,()=>{});
+    assert.equal(urls.at(-1),'/api/day?date='+selected);
+  }
+  assert.equal(urls.length,7);
+  assert.deepEqual(queue.get('2027-03-13','B1'),rows);
+  assert.deepEqual(queue.get('2027-03-19','B28'),rows);
+  queue.load('2027-03-20',campusCodes);
+  assert.equal(queue.bundleURL('2027-03-20'),null);
+  queue.stop();
+});
+
+test('a future search rechecks at five minutes and replaces a newly booked room',async t=>{
+  const queue=new Schedules(day);
+  const selected='2027-01-13';
+  let now=Date.UTC(2027,0,6,14);
+  t.mock.method(Date,'now',()=>now);
+  const booked={'1060':'0'.repeat(76)};
+  let calls=0;
+  t.mock.method(globalThis,'fetch',async ()=>snapshot(fullCampus(++calls===1?rows:booked),selected));
+  await queue.load(selected,campusCodes,()=>{});
+  now+=299999;
+  await queue.load(selected,campusCodes,()=>{});
+  assert.equal(calls,1);
+  assert.deepEqual(queue.get(selected,'B0'),rows);
+  now++;
+  assert.equal(queue.get(selected,'B0'),undefined);
+  await queue.load(selected,campusCodes,()=>{});
+  assert.deepEqual(queue.get(selected,'B0'),booked);
+  assert.equal(calls,2);
+});
+
+test('individual lookups retry a stale response once and never display expired slots',async t=>{
+  const queue=new Schedules(day);
+  const selected='2027-01-07';
+  const requests=[];
+  const booked={'1060':'0'.repeat(76)};
+  t.mock.method(globalThis,'fetch',async (url,{cache})=>{
+    requests.push(cache);
+    return cache==='reload' && url.includes('building=A') ? response(booked)
+      : response(rows,{'X-Schedule-Expires':'1'});
+  });
+  const results=new Map();
+  queue.load(selected,['A','B'],(code,data)=>results.set(code,data));
+  await setImmediate();
+  assert.deepEqual(requests,['default','default','reload','reload']);
+  assert.deepEqual(results.get('A'),booked);
+  assert.equal(results.get('B'),null);
+  assert.equal(queue.get(selected,'B'),undefined);
+});

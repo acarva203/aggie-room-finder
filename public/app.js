@@ -3,9 +3,21 @@ import {fetchJSON,Schedules,SEARCH_MS} from './schedules.mjs';
 const $ = id => document.getElementById(id);
 const selected = new Set();
 let rooms=[], run=null, cancelled=false, warmCodes=[];
-const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
-const schedules=new Schedules(today);
-$('day').value=$('day').min=today;
+const pacific = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'});
+const schedules=new Schedules(pacific.format(new Date()));
+$('day').value=$('day').min=schedules.today;
+function updateToday(){
+  const today=pacific.format(new Date());
+  if(today===schedules.today) return false;
+  schedules.today=$('day').min=today;
+  schedules.nextBundle.clear();
+  // A tab left open overnight must not label yesterday as today.
+  if($('day').value && $('day').value<today){
+    $('day').value=today;
+    return true;
+  }
+  return false;
+}
 function time(i){
   const hour=5+Math.floor(i/4);
   return (hour%12||12)+':'+String(i%4*15).padStart(2,'0')+(hour%24<12?' AM':' PM');
@@ -200,12 +212,15 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && !$('loading').hidden) invalidate(true);
 });
 document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden && updateToday()) return invalidate();
+  if(!document.hidden && run) return applyFilters();
   if(!run) preload();
 });
-$('search').oninput=()=>invalidate();
+$('search').oninput=()=>{updateToday();invalidate()};
 $('search').onsubmit=e=>{
   e.preventDefault();
   if(!rooms.length) return;
+  if(updateToday()) return invalidate();
   if(run) clearTimeout(run.timer);
   cancelled=false;
   run={day:$('day').value,from:+$('start').value,to:+$('end').value,

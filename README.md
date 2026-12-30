@@ -5,14 +5,14 @@
 
 Run the UC Davis room search with [uv](https://docs.astral.sh/uv/). It installs Python 3.12 and the locked dependencies.
 
-    cd open-rooms
+    cd aggie-room-finder
     uv run python server.py
 
 Open http://127.0.0.1:8000 in a browser. Use PORT to change the port. This is a local development server. No Vercel app, account, API key or database is needed.
 
 Choose one or several buildings, a date and a time range, then check availability. No building selection searches all supported buildings. Search text narrows the checkbox list. Checkboxes filter the rooms. Changing the date or time returns to the directory until you check again.
 
-The visible directory immediately requests one campus-wide snapshot for today. Other dates use individual building schedules after a 300 ms pause. Preloading skips offline, data saver and 2G connections when the browser reports them. A search uses completed schedules and joins requests already in progress. The tab keeps up to 90 daily schedules by date and building. Changing the time can reuse a full day until the original five-minute deadline in `X-Schedule-Expires`. Failed lookups are never cached.
+The visible directory immediately requests one campus-wide snapshot for today. It waits 300 ms for edits to a future date to settle. Campus-wide searches for the next seven days use one snapshot per chosen date. Smaller future searches of up to five buildings and dates beyond that week use individual lookups. Preloading skips offline, data saver and 2G connections when the browser reports them. Searches join matching requests in progress. The tab keeps up to 256 daily schedules by date and building, each with its original five-minute deadline in `X-Schedule-Expires`. Failed lookups are never cached.
 
 If the snapshot is incomplete, the browser checks missing buildings individually, up to five at once. A failed snapshot or one that takes over four seconds falls back to the same individual lookups. The browser allows six seconds per building and fifteen seconds for the full search. Missing schedules are excluded. Retry a partial search to check again.
 
@@ -25,9 +25,13 @@ If the snapshot is incomplete, the browser checks missing buildings individually
 
 ## Deployment
 
-Vercel builds the `aggie-room-finder` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs `/api/today` and `/api/schedule` in Northern California (`sfo1`).
+Vercel builds the `aggie-room-finder` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs `/api/today`, `/api/day?date=YYYY-MM-DD` and `/api/schedule` in Northern California (`sfo1`).
 
-The [refresh workflow](.github/workflows/refresh-today.yml) requests `/api/today` every five minutes. No credentials or checkout are required. The function saves complete results for all 29 supported buildings in Vercel Runtime Cache, shared across requests and deployments. Local development uses the SDK's in-memory fallback. Each snapshot expires five minutes after collection starts or at Pacific midnight, whichever comes first. The CDN can refresh during the last minute, and the browser independently checks the date and deadline.
+The [refresh workflow](.github/workflows/refresh-today.yml) requests `/api/today` every five minutes. No credentials or checkout are required. Its repository ID check prevents forks from running it against production.
+
+The private [prepare-week schedule](vercel.json) runs daily at 6 a.m. in `America/Los_Angeles` with Vercel's scheduling window. It prepares tomorrow through seven days ahead, one date at a time. Each date checks 29 buildings and retries missing buildings once after a partial response. An incomplete run is reported after all seven dates have been attempted. Use Vercel's Schedules dashboard to inspect or rerun the job.
+
+Vercel Runtime Cache shares complete results across requests and deployments. Local development uses the SDK's in-memory fallback. Snapshots expire five minutes after collection starts or at the end of the scheduled Pacific date, whichever comes first. A later search rechecks expired schedules even if that date was prepared in the morning. The CDN can refresh during the last minute, and the browser independently checks the date and deadline.
 
 [Scheduled GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can run late and are disabled after 60 days of inactivity on a public repository. If needed, re-enable or run the workflow in the repository's Actions tab. A request after expiry rebuilds the snapshot on demand. To measure a visitor's first search, use a new tab and submit as soon as the directory is ready. Check `/api/today` for the date, deadline, and building count.
 
