@@ -1,8 +1,8 @@
 import io
 import json
 import unittest
-from datetime import datetime
-from unittest.mock import Mock, patch
+from datetime import date, datetime, timedelta
+from unittest.mock import Mock, call, patch
 
 import campus
 from test_schedule import sample
@@ -82,3 +82,54 @@ class CampusTests(unittest.TestCase):
         result = campus.snapshot()
         self.assertEqual(result['buildings'], {'A':{'1060':'1000'*19}})
         self.shared.set.assert_not_called()
+
+    @patch('campus.fetch_campus')
+    def test_morning_run_covers_seven_future_pacific_dates(self, fetch):
+        self.clock.return_value = datetime(2026,12,30,6,tzinfo=campus.PACIFIC).timestamp()
+        fetch.return_value = {'A':self.rows, 'B':self.rows}
+        campus.prepare_week()
+        days = [date(2026,12,31)+timedelta(days=n) for n in range(7)]
+        self.assertEqual(fetch.call_args_list, [call(d) for d in days])
+        self.assertEqual([c.args[0] for c in self.shared.set.call_args_list],
+                         [d.isoformat() for d in days])
+        self.assertTrue(all(c.args[2] == {'ttl':300} for c in self.shared.set.call_args_list))
+
+    @patch('campus.fetch_campus')
+    def test_retry_only_missing_buildings_and_continue_past_failure(self, fetch):
+        complete = {'A':self.rows, 'B':self.rows}
+        fetch.side_effect = [{'A':self.rows}, {'B':self.rows}, {}] + [complete]*5
+        with self.assertRaisesRegex(RuntimeError, '2027-01-08'):
+            campus.prepare_week()
+        self.assertEqual(fetch.call_args_list[1], call(date(2027,1,7), {'B'}))
+        self.assertEqual(fetch.call_args_list[-1], call(date(2027,1,13)))
+        self.assertEqual(self.shared.set.call_count, 6)
+
+    @patch('campus.fetch_campus')
+    def test_fresh_search_reuses_morning_result_then_rechecks_bookings(self, fetch):
+        day = date(2027,1,12)
+        fetch.return_value = {'A':self.rows,'B':self.rows}
+        morning = campus.snapshot(day, preparing=True)
+        self.shared.get.return_value = morning
+        self.clock.return_value += 30
+        handler = Mock(path='/api/day?date=2027-01-12', wfile=io.BytesIO())
+        campus.serve_day(handler)
+        self.assertEqual(json.loads(handler.wfile.getvalue()), morning)
+        fetch.assert_called_once_with(day)
+        self.clock.return_value += 270
+        busy = {'1060':'0'*76}
+        fetch.return_value = {'A':busy,'B':self.rows}
+        handler.wfile = io.BytesIO()
+        campus.serve_day(handler)
+        updated = json.loads(handler.wfile.getvalue())
+        self.assertEqual(updated['buildings']['A'], busy)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(updated['expires'], morning['expires']+300)
+
+    @patch('campus.fetch_campus')
+    def test_invalid_and_out_of_range_queries_do_not_fetch(self, fetch):
+        for query in ('', 'date=', 'date=2027-01-05', 'date=2027-01-14',
+                      'date=20270107', 'date=2027-01-07&date=2027-01-08'):
+            handler = Mock(path='/api/day?'+query)
+            campus.serve_day(handler)
+            handler.send_error.assert_called_once_with(400)
+        fetch.assert_not_called()

@@ -82,6 +82,9 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path=="/api/today":
             from campus import serve_today
             return serve_today(self)
+        if url.path=="/api/day":
+            from campus import serve_day
+            return serve_day(self)
         if url.path!="/api/schedule": return super().do_GET()
         args=parse_qs(url.query)
         try:

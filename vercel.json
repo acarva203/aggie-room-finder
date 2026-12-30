@@ -4,6 +4,19 @@
   "outputDirectory": "public",
   "functions": {
     "api/schedule.py": {"includeFiles": "public/rooms.json", "maxDuration": 30},
-    "api/today.py": {"includeFiles": "public/rooms.json", "maxDuration": 15}
+    "api/today.py": {"includeFiles": "public/rooms.json", "maxDuration": 15},
+    "api/day.py": {"includeFiles": "public/rooms.json", "maxDuration": 15},
+    "api/prepare_week.py": {
+      "includeFiles": "public/rooms.json",
+      "maxDuration": 60,
+      "experimentalTriggers": [{"type": "schedule/v1beta"}]
+    }
+  },
+  "schedules": {
+    "prepare-week": {
+      "schedule": "0 6 * * *",
+      "timezone": "America/Los_Angeles",
+      "function": "api/prepare_week"
+    }
   }
 }

@@ -1,9 +1,10 @@
-"""One snapshot of today's UC Davis schedules for all visitors."""
+"""Fresh, date-specific UC Davis schedules shared by visitors and morning jobs."""
 import json
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 import httpx2
@@ -15,9 +16,10 @@ PACIFIC = ZoneInfo('America/Los_Angeles')
 shared = get_cache(namespace='aggie-room-finder-v1')
 refresh_lock = threading.Lock()
 REFRESH_EARLY = 60
+DAYS_AHEAD = 7
 
 
-def fetch_campus(day):
+def fetch_campus(day, codes=None):
     # Reuse connections. A missing building can still be checked separately.
     cutoff = time.monotonic() + 2.5
     with httpx2.Client(headers=CES_HEADERS, timeout=2.5) as client:
@@ -34,18 +36,28 @@ def fetch_campus(day):
                     return code, None
 
         with ThreadPoolExecutor(max_workers=5) as pool:
-            return {k: v for k, v in pool.map(fetch_building, sorted(CODES)) if v}
+            requested = CODES if codes is None else codes
+            return {k: v for k, v in pool.map(fetch_building, sorted(requested)) if v}
 
 
-def snapshot():
-    # A scheduled GET and a visitor arriving together share one refresh.
+def pacific_date():
+    return datetime.fromtimestamp(time.time(), PACIFIC).date()
+
+
+def snapshot(day=None, *, preparing=False):
+    # The same checks apply to scheduled preparation and interactive searches.
     with refresh_lock:
         now = int(time.time())
-        local = datetime.fromtimestamp(now, PACIFIC)
-        day = local.date()
+        today = datetime.fromtimestamp(now, PACIFIC).date()
+        day = day or today
+        if not today <= day <= today + timedelta(days=DAYS_AHEAD):
+            raise ValueError("Date outside the rolling schedule window")
         key = day.isoformat()
         cached = shared.get(key)
-        if cached and cached['date'] == key and cached['expires'] > now + REFRESH_EARLY:
+        if cached and (cached['date'] != key or cached['buildings'].keys() != CODES
+                       or cached['expires'] > now + FRESH_SECONDS):
+            cached = None
+        if cached and cached['expires'] > time.time() + REFRESH_EARLY:
             return cached
 
         # Age from the start of the fetch. Neither a deployment nor a cache
@@ -53,23 +65,59 @@ def snapshot():
         midnight = datetime.combine(day + timedelta(days=1), datetime.min.time(), PACIFIC)
         expires = min(now + FRESH_SECONDS, int(midnight.timestamp()))
         buildings = fetch_campus(day)
+        if preparing and buildings and buildings.keys() != CODES:
+            buildings.update(fetch_campus(day, CODES - buildings.keys()))
         data = {'date':key, 'expires':expires, 'buildings':buildings}
         remaining = expires - int(time.time())
         if remaining <= 0:
             return None
         if buildings.keys() == CODES:
             shared.set(key, data, {'ttl':remaining})
-        elif cached and cached['date'] == key and cached['expires'] > time.time():
+        elif cached and cached['expires'] > time.time():
             return cached
         return data
 
 
+def prepare_week():
+    # Keep the same five-connection limit as one campus search. Process one
+    # date at a time and still try later dates if a lookup is incomplete.
+    today = pacific_date()
+    incomplete = []
+    for offset in range(1, DAYS_AHEAD + 1):
+        day = today + timedelta(days=offset)
+        data = snapshot(day, preparing=True)
+        count = len(data['buildings']) if data else 0
+        print(f'{day} {count}/{len(CODES)} buildings', flush=True)
+        if count != len(CODES):
+            incomplete.append(day.isoformat())
+    if incomplete:
+        raise RuntimeError('Incomplete schedules for ' + ', '.join(incomplete))
+
+
+def serve_day(handler):
+    args = parse_qs(urlsplit(handler.path).query, keep_blank_values=True)
+    try:
+        raw, = args.get('date', [])
+        day = date.fromisoformat(raw)
+        if raw != day.isoformat():
+            raise ValueError()
+        data = snapshot(day)
+    except ValueError:
+        return handler.send_error(400)
+    serve_snapshot(handler, data)
+
+
 def serve_today(handler):
-    data = snapshot()
+    serve_snapshot(handler, snapshot())
+
+
+def serve_snapshot(handler, data):
     if not data or not data['buildings']:
         return handler.send_error(503)
     body = json.dumps(data, separators=(',', ':')).encode()
     remaining = data['expires'] - int(time.time())
+    if remaining <= 0:
+        return handler.send_error(503)
     handler.send_response(200)
     handler.send_header('Content-Type', 'application/json')
     handler.send_header('Content-Length', str(len(body)))

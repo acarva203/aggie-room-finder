@@ -13,7 +13,8 @@ concurrency: refresh-aggie-room-finder
 
 jobs:
   refresh:
-    if: github.repository == 'acarva203/open-rooms'
+    # Keep the job tied to this project through renames, and skip forks.
+    if: github.repository_id == '1512289172'
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
