@@ -2,9 +2,9 @@ import {fetchJSON,Schedules,SEARCH_MS} from './schedules.mjs';
 
 const $ = id => document.getElementById(id);
 const selected = new Set();
-const schedules=new Schedules();
 let rooms=[], run=null, cancelled=false, warmCodes=[];
 const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
+const schedules=new Schedules(today);
 $('day').value=$('day').min=today;
 function time(i){
   const hour=5+Math.floor(i/4);
@@ -186,7 +186,7 @@ function load(search,pending){
   },SEARCH_MS);
   schedules.load(search.day,pending,(code,data)=>{
     if(run!==search) return;
-    search.data.set(code,data);
+    if(code) search.data.set(code,data);
     render();
   });
 }

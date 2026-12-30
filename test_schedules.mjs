@@ -96,3 +96,79 @@ test('failed or unreadable preloads can be retried on submit',async t=>{
   assert.deepEqual([...results.values()],[rows,rows]);
   assert.equal(replies.length,0);
 });
+
+function snapshot(buildings, date=day, expires=Math.floor(Date.now()/1000)+300){
+  return response({date,expires,buildings});
+}
+
+test('today uses one immediate request and a single render for all buildings',async t=>{
+  const queue=new Schedules(day);
+  const codes=Array.from({length:29},(_,i)=>'B'+i);
+  const calls=[];
+  let resolve;
+  t.mock.method(globalThis,'fetch',url=>new Promise(done=>{
+    calls.push(url);
+    resolve=done;
+  }));
+  queue.load(day,codes);
+  assert.deepEqual(calls,['/api/today']);
+  let paints=0;
+  queue.load(day,codes,()=>paints++);
+  resolve(snapshot(Object.fromEntries(codes.map(code=>[code,rows]))));
+  await setImmediate();
+  assert.equal(paints,1);
+  for(const code of codes) assert.deepEqual(queue.get(day,code),rows);
+  queue.load(day,codes);
+  assert.deepEqual(calls,['/api/today']);
+});
+
+test('a partial snapshot requests only missing or unreadable buildings',async t=>{
+  const queue=new Schedules(day);
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url);
+    return url==='/api/today' ? snapshot({A:rows,B:{'1060':'0'}}) : response();
+  });
+  queue.load(day,['A','B','C'],()=>{});
+  await setImmediate();
+  assert.deepEqual(calls,['/api/today',...['B','C'].map(c=>'/api/schedule?building='+c+'&date='+day)]);
+  for(const code of ['A','B','C']) assert.deepEqual(queue.get(day,code),rows);
+});
+
+test('expired, wrong-day and offline snapshots fall back without retrying the bundle',async t=>{
+  const stale={'1060':'0'.repeat(76)};
+  const invalid=[snapshot({A:stale},day,1),snapshot({A:stale},'2027-01-05'),new Response(null,{status:503})];
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url);
+    return url==='/api/today' ? invalid.shift() : response();
+  });
+  for(let i=0;i<3;i++){
+    const queue=new Schedules(day);
+    queue.load(day,['A'],()=>{});
+    await setImmediate();
+    assert.deepEqual(queue.get(day,'A'),rows);
+    assert.deepEqual(calls.splice(0),['/api/today','/api/schedule?building=A&date='+day]);
+  }
+});
+
+test('leaving today cancels the snapshot and preserves the new date',async t=>{
+  const queue=new Schedules(day);
+  const next='2027-01-07';
+  const calls=[];
+  let pending,signal;
+  t.mock.method(globalThis,'fetch',async (url,options)=>{
+    calls.push(url);
+    if(url!=='/api/today') return response();
+    signal=options.signal;
+    return new Promise(resolve=>pending=resolve);
+  });
+  queue.load(day,['A']);
+  queue.load(next,['A'],()=>{});
+  assert.ok(signal.aborted);
+  pending(snapshot({A:rows}));
+  await setImmediate();
+  assert.equal(queue.get(day,'A'),undefined);
+  assert.deepEqual(queue.get(next,'A'),rows);
+  assert.deepEqual(calls,['/api/today','/api/schedule?building=A&date='+next]);
+});

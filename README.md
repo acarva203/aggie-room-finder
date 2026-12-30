@@ -3,31 +3,33 @@
 
 ## Run locally
 
-Standalone classroom search for UC Davis. Run with Python 3.12 installed.
+Run the UC Davis room search with [uv](https://docs.astral.sh/uv/). It installs Python 3.12 and the locked dependencies.
 
     cd open-rooms
-    python server.py
+    uv run python server.py
 
 Open http://127.0.0.1:8000 in a browser. Use PORT to change the port. This is a local development server. No Vercel app, account, API key or database is needed.
 
 Choose one or several buildings, a date and a time range, then check availability. No building selection searches all supported buildings. Search text narrows the checkbox list. Checkboxes filter the rooms. Changing the date or time returns to the directory until you check again.
 
-The visible directory starts preloading matching building schedules after 300 ms. Preloading skips offline, data saver and 2G connections when the browser reports them. A search uses completed schedules and joins requests already in progress. The tab keeps up to 90 daily schedules by date and building. Changing the time can reuse a full day until the original five-minute deadline in `X-Schedule-Expires`. Failed lookups are never cached.
+The visible directory immediately requests one campus-wide snapshot for today. Other dates use individual building schedules after a 300 ms pause. Preloading skips offline, data saver and 2G connections when the browser reports them. A search uses completed schedules and joins requests already in progress. The tab keeps up to 90 daily schedules by date and building. Changing the time can reuse a full day until the original five-minute deadline in `X-Schedule-Expires`. Failed lookups are never cached.
 
-Results appear as each building responds. Searches check up to five buildings at once, starting with the most matching classrooms. The browser allows six seconds per request and fifteen seconds for the full search. Missing schedules are excluded. Retry a partial search to check again.
+If the snapshot is incomplete, the browser checks missing buildings individually, up to five at once. A failed snapshot or one that takes over four seconds falls back to the same individual lookups. The browser allows six seconds per building and fifteen seconds for the full search. Missing schedules are excluded. Retry a partial search to check again.
 
 ## Data
 
 - The [Registrar](https://registrar.ucdavis.edu/faculty-staff/classroom/ga) provides room names, capacity, seating and official links. With curl installed, to refresh public/rooms.json, install beautifulsoup4 and run python catalog.py from this folder. Check the building code mapping against the CES form when adding buildings.
 - [CES single date search](https://ces.ucdavis.edu/search-single) provides schedules. Each Python process requests up to five building schedules at a time, accepts gzip compression, and caches results for five minutes. Times are Pacific, starting at 5 AM, in 15-minute increments. Every slot from start up to but excluding end must be marked white. Access and actual occupancy are not guaranteed.
 - Rooms without a match are excluded from availability and counted separately. Cruess Hall, Edwards Family Athletics Center and Shields lack a mapped CES building. TLC 1211 was also absent from the tested schedule. Coverage can change by date. This relies on public HTML, so changes to the CES grid may require parser updates.
-- Run `python -m unittest` to test the parser and cache headers. Run `node --test test_schedules.mjs` with Node 22 or newer to check preloading, cancellation, expiry and retries. Both suites run offline.
+- Run `uv run python -m unittest` to test the parser and cache headers. Run `node --test test_schedules.mjs` with Node 22 or newer to check preloading, cancellation, expiry and retries. Both suites run offline after installation.
 
 ## Deployment
 
-Vercel builds the `aggie-room-finder` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs the schedule endpoint at `/api/schedule`.
+Vercel builds the `aggie-room-finder` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs `/api/today` and `/api/schedule` in Northern California (`sfo1`).
 
-The schedule function runs in Northern California (`sfo1`) to reduce network latency to UC Davis. When timing a full search, use a date that has not been queried recently and check all 29 supported buildings for successful responses. The remaining three buildings have directory entries only.
+The [refresh workflow](.github/workflows/refresh-today.yml) requests `/api/today` every five minutes. No credentials or checkout are required. The function saves complete results for all 29 supported buildings in Vercel Runtime Cache, shared across requests and deployments. Local development uses the SDK's in-memory fallback. Each snapshot expires five minutes after collection starts or at Pacific midnight, whichever comes first. The CDN can refresh during the last minute, and the browser independently checks the date and deadline.
+
+[Scheduled GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can run late and are disabled after 60 days of inactivity on a public repository. If needed, re-enable or run the workflow in the repository's Actions tab. A request after expiry rebuilds the snapshot on demand. To measure a visitor's first search, use a new tab and submit as soon as the directory is ready. Check `/api/today` for the date, deadline, and building count.
 
 ## Search and directory pages
 
