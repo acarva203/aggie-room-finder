@@ -9,17 +9,21 @@ from urllib.parse import parse_qs, urlsplit
 import httpx2
 from vercel.cache import get_cache
 
+from refresh import RETRY_SECONDS, coordinate
 from server import CES, CES_HEADERS, CODES, PACIFIC, ces_fields, limit, parse, schedule_deadline
 
 shared = get_cache(namespace='aggie-room-finder-v1')
-refresh_lock = threading.Lock()
+recovery = get_cache(namespace='aggie-room-finder-recovery')
 REFRESH_EARLY = 60
 DAYS_AHEAD = 7
+# Dates in the rolling window have distinct slots. Group local callers
+# before sending requests to the cross-process coordinator.
+refresh_locks = [threading.Lock() for _ in range(DAYS_AHEAD + 1)]
 
 
-def fetch_campus(day, codes=None):
+def fetch_campus(day, codes=None, *, budget=2.5):
     # Reuse connections. A missing building can still be checked separately.
-    cutoff = time.monotonic() + 2.5
+    cutoff = time.monotonic() + budget
     with httpx2.Client(headers=CES_HEADERS, timeout=2.5) as client:
         def fetch_building(code):
             with limit:
@@ -42,37 +46,70 @@ def pacific_date():
     return datetime.fromtimestamp(time.time(), PACIFIC).date()
 
 
-def snapshot(day=None, *, preparing=False):
-    # The same checks apply to scheduled preparation and interactive searches.
-    with refresh_lock:
-        now = int(time.time())
-        today = datetime.fromtimestamp(now, PACIFIC).date()
-        day = day or today
-        if not today <= day <= today + timedelta(days=DAYS_AHEAD):
-            raise ValueError("Date outside the rolling schedule window")
-        key = day.isoformat()
-        expires = schedule_deadline(day, now)
-        cached = shared.get(key)
-        if cached and (cached['date'] != key or cached['buildings'].keys() != CODES
-                       or cached['expires'] > expires):
-            cached = None
-        # The morning run refreshes even dates looked up the previous evening.
-        force_morning_update = preparing and day > today
-        if not force_morning_update and cached and cached['expires'] > time.time() + REFRESH_EARLY:
-            return cached
+def cached_day(day):
+    """Read a complete day without triggering a refresh for a small search."""
+    key = day.isoformat()
+    cached = shared.get(key)
+    now = time.time()
+    if (cached and cached['date'] == key and cached['buildings'].keys() == CODES
+            and now < cached['expires'] <= schedule_deadline(day, now)):
+        return cached
+    return None
 
+
+def snapshot(day=None, *, preparing=False):
+    today = pacific_date()
+    day = day or today
+    if not today <= day <= today + timedelta(days=DAYS_AHEAD):
+        raise ValueError("Date outside the rolling schedule window")
+    key = day.isoformat()
+
+    def read():
+        cached = cached_day(day)
+        now = time.time()
+        # A morning job replaces last night's copy. Coalesce repeated
+        # preparations and avoid refreshing in a loop just before midnight.
+        morning = preparing and day > today
+        if cached and (now - cached.get('checked', 0) < 60 or
+                       (not morning and cached['expires'] > now + REFRESH_EARLY)):
+            return cached, False
+        # Briefly share confirmed rows while retries cool down. Incomplete
+        # data never replaces a full schedule or enters the CDN.
+        recent = recovery.get(key)
+        if recent and recent['date'] == key and recent['expires'] > now:
+            return cached or recent, False
+        return cached, True
+
+    def rebuild(cached, owns_lease=lambda: True):
+        now = int(time.time())
+        if pacific_date() != today:
+            return None
+        expires = schedule_deadline(day, now)
         buildings = fetch_campus(day)
-        if preparing and buildings and buildings.keys() != CODES:
-            buildings.update(fetch_campus(day, CODES - buildings.keys()))
-        data = {'date':key, 'expires':expires, 'buildings':buildings}
+        if buildings and buildings.keys() != CODES and owns_lease():
+            missing = CODES - buildings.keys()
+            # Repair just the gaps once on the server, on behalf of all tabs.
+            if preparing:
+                buildings.update(fetch_campus(day, missing))
+            else:
+                buildings.update(fetch_campus(day, missing, budget=1))
+        data = {'date':key, 'expires':expires, 'buildings':buildings, 'checked':now}
         remaining = expires - int(time.time())
         if remaining <= 0:
             return None
+        if not owns_lease():
+            return cached_day(day)
         if buildings.keys() == CODES:
+            data['complete'] = True
             shared.set(key, data, {'ttl':remaining})
-        elif cached and cached['expires'] > time.time():
-            return cached
+        else:
+            recovery.set(key, data, {'ttl':min(remaining, RETRY_SECONDS)})
+            if cached and cached['expires'] > time.time():
+                return cached
         return data
+
+    with refresh_locks[day.toordinal() % len(refresh_locks)]:
+        return coordinate(day, today, read, rebuild, preparing=preparing)
 
 
 def prepare_week():
@@ -105,8 +142,7 @@ def serve_day(handler):
 
 
 def serve_today(handler):
-    # Scheduled checks can wait for a second attempt at any missing buildings.
-    # Visitors get partial results promptly and the browser checks the gaps.
+    # Scheduled checks can allow more time to repair missing buildings.
     preparing = handler.headers.get('X-Prepare-Schedules') == '1'
     serve_snapshot(handler, snapshot(preparing=preparing))
 

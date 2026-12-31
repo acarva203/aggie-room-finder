@@ -85,7 +85,13 @@ def schedule(code,day):
         return rows, expires
 
 def schedule_response(code, day):
-    rows, expires = schedule(code, day)
+    from campus import DAYS_AHEAD, cached_day, pacific_date
+    today = pacific_date()
+    cached = cached_day(day) if today <= day <= today + timedelta(days=DAYS_AHEAD) else None
+    if cached and code in cached['buildings']:
+        rows, expires = cached['buildings'][code], cached['expires']
+    else:
+        rows, expires = schedule(code, day)
     remaining = max(0, int(expires - time.time()))
     # Reserve up to a minute for repeat lookups in the browser, even if the
     # edge cache serves its last fresh copy just before it expires.

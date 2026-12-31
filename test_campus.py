@@ -14,6 +14,8 @@ class CampusTests(unittest.TestCase):
         self.clock = self.enterContext(patch('campus.time.time', return_value=self.now))
         self.shared = self.enterContext(patch('campus.shared'))
         self.shared.get.return_value = None
+        self.recovery = self.enterContext(patch('campus.recovery'))
+        self.recovery.get.return_value = None
         self.enterContext(patch('campus.CODES', {'A', 'B'}))
         self.rows = {'1060':'1'*76}
 

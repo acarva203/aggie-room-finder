@@ -1,0 +1,128 @@
+"""Coordination tests use the same worker callback as the public and scheduled routes."""
+import json
+import os
+import unittest
+from datetime import date, datetime, timedelta
+from unittest.mock import Mock, patch
+
+from vercel.queue import QueueError
+
+import campus
+import refresh
+import server
+
+
+class CoordinationTests(unittest.TestCase):
+    def setUp(self):
+        self.day = date(2027, 1, 6)
+        now = datetime(2027, 1, 6, 12, tzinfo=server.PACIFIC)
+        self.clock = self.enterContext(patch('campus.time.time', return_value=now.timestamp()))
+        self.enterContext(patch.dict(os.environ, {'VERCEL':'1'}))
+        self.enterContext(patch('campus.CODES', {'A','B'}))
+        self.rows = {'1060':'1'*76}
+        self.full = {'A':self.rows, 'B':self.rows}
+        self.old = dict(date=str(self.day), expires=int(now.timestamp())+20, buildings=self.full)
+        self.fresh = dict(self.old, expires=int(now.timestamp())+300)
+        self.shared = self.enterContext(patch('campus.shared'))
+        self.shared.get.return_value = None
+        self.recovery = self.enterContext(patch('campus.recovery'))
+        self.recovery.get.return_value = None
+        self.client = self.enterContext(patch('refresh.QueueClient'))
+        self.queue = self.client.return_value
+        self.delivery = Mock()
+        self.message = self.delivery.accept.return_value
+        self.message.metadata.expires_at = now + timedelta(seconds=60)
+        self.message.metadata.visibility_deadline = now + timedelta(seconds=15)
+        self.queue.poll.return_value = [self.delivery]
+        self.fetch = self.enterContext(patch('campus.fetch_campus',return_value=self.full))
+
+    def test_warm_campus_and_single_building_use_same_deadline(self):
+        self.shared.get.return_value = self.fresh
+        self.assertEqual(campus.snapshot(), self.fresh)
+        with patch('server.schedule') as individual:
+            rows, _, expires = server.schedule_response('A', self.day)
+            self.assertEqual(json.loads(rows), self.rows)
+            self.assertEqual(expires, self.fresh['expires'])
+            individual.assert_not_called()
+        self.fetch.assert_not_called()
+        self.client.assert_not_called()
+
+    def test_expired_snapshot_never_used_for_building(self):
+        self.shared.get.return_value = self.old
+        self.clock.return_value = self.old['expires']
+        with patch('server.schedule',return_value=(self.rows,self.fresh['expires'])) as individual:
+            server.schedule_response('A', self.day)
+            individual.assert_called_once_with('A',self.day)
+
+    def test_lease_holder_repairs_only_gaps_then_acknowledges(self):
+        self.fetch.side_effect = [{'A':self.rows}, {'B':self.rows}]
+        self.assertEqual(campus.snapshot()['buildings'], self.full)
+        self.fetch.assert_called_with(self.day, {'B'}, budget=1)
+        topic = self.queue.send.call_args.args[0]
+        self.assertEqual(topic, self.queue.send.call_args.kwargs['idempotency_key'])
+        self.queue.poll.assert_called_once_with(topic,'refresh',limit=1,lease_duration=15)
+        self.shared.set.assert_called_once()
+        self.queue.acknowledge.assert_called_once_with(self.message)
+
+    def test_follower_reuses_unexpired_copy_while_owner_is_busy(self):
+        self.shared.get.return_value = self.old
+        self.queue.poll.return_value = []
+        self.assertEqual(campus.snapshot(), self.old)
+        self.fetch.assert_not_called()
+
+    def test_cold_follower_reads_published_snapshot_without_rebuilding(self):
+        self.shared.get.side_effect = [None, None, self.fresh]
+        self.queue.poll.return_value = []
+        with patch('refresh.time.sleep'):
+            self.assertEqual(campus.snapshot(), self.fresh)
+        self.fetch.assert_not_called()
+        self.queue.acknowledge.assert_not_called()
+
+    def test_winner_rechecks_before_fetch(self):
+        self.shared.get.side_effect = [None, self.fresh]
+        self.assertEqual(campus.snapshot(), self.fresh)
+        self.fetch.assert_not_called()
+
+    def test_no_uncoordinated_fetch_on_queue_outage(self):
+        self.queue.send.side_effect = QueueError('down')
+        self.assertIsNone(campus.snapshot())
+        self.fetch.assert_not_called()
+
+    def test_crashed_refresh_leaves_work_retryable(self):
+        self.fetch.side_effect = RuntimeError('interrupted')
+        with self.assertRaises(RuntimeError):
+            campus.snapshot()
+        self.queue.retry_after.assert_called_once_with(self.message, refresh.RETRY_SECONDS)
+        self.queue.acknowledge.assert_not_called()
+        self.shared.set.assert_not_called()
+
+    def test_delayed_owner_cannot_publish_after_lease(self):
+        def pause(day):
+            self.clock.return_value += 16
+            return self.full
+        self.fetch.side_effect = pause
+        self.assertIsNone(campus.snapshot())
+        self.shared.set.assert_not_called()
+        self.queue.acknowledge.assert_not_called()
+
+    def test_partial_handoff_expires_and_never_overwrites_full_day(self):
+        self.fetch.side_effect = [{'A':self.rows},{}]
+        partial = campus.snapshot()
+        self.recovery.set.assert_called_once_with(str(self.day), partial, {'ttl':3})
+        self.recovery.get.return_value = partial
+        self.assertEqual(campus.snapshot(),partial)
+        self.shared.get.return_value = self.old
+        self.assertEqual(campus.snapshot(),self.old)
+        self.assertEqual(self.fetch.call_count,2)
+        self.shared.set.assert_not_called()
+        self.queue.retry_after.assert_called_once()
+
+    def test_scheduled_and_interactive_share_a_topic_until_midnight(self):
+        tomorrow = self.day + timedelta(days=1)
+        campus.snapshot(tomorrow, preparing=True)
+        campus.snapshot(tomorrow)
+        self.clock.return_value += 24*3600
+        campus.snapshot()
+        topics = [c.args[0] for c in self.queue.send.call_args_list]
+        self.assertEqual(topics[0],topics[1])
+        self.assertNotEqual(topics[0],topics[2])

@@ -149,7 +149,8 @@ function render(){
       if(missing.size<=4) status+=' ('+[...missing].join(', ')+')';
       status+='.';
     }
-    if(!pending.length && failed.length) status+=' Some schedules didn’t load.';
+    if(!pending.length && failed.length && failed.length===codes.size) status='Couldn’t check availability. Please retry the search.';
+    else if(!pending.length && failed.length) status+=' Some schedules didn’t load.';
     else if(!count&&!pending.length) status+=' Try a different time or change filters.';
     if(!pending.length && run.day>schedules.today) status+=' · Future schedules may be up to 24 hours old.';
   }
@@ -197,8 +198,9 @@ function load(search,pending){
     }
     render();
   },SEARCH_MS);
-  schedules.load(search.day,pending,(code,data)=>{
+  schedules.load(search.day,pending,(code,data,unavailable=[])=>{
     if(run!==search) return;
+    for(const missing of unavailable) search.data.set(missing,null);
     if(code) search.data.set(code,data);
     render();
   });

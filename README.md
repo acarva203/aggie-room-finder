@@ -14,7 +14,7 @@ Choose one or several buildings, a date and a time range, then check availabilit
 
 The visible directory immediately requests one campus-wide snapshot for today. It waits 300 ms for edits to a future date to settle. Campus-wide searches for the next seven days use one snapshot per chosen date. Smaller future searches of up to five buildings and dates beyond that week use individual lookups. Preloading skips offline, data saver and 2G connections when the browser reports them. Searches join matching requests in progress. The tab keeps up to 256 daily schedules by date and building, each with its original deadline in `X-Schedule-Expires`. Failed lookups are never cached.
 
-If the snapshot is incomplete, the browser checks missing buildings individually, up to five at once. A failed snapshot or one that takes over four seconds falls back to the same individual lookups. The browser allows six seconds per building and fifteen seconds for the full search. Missing schedules are excluded. Retry a partial search to check again.
+The server retries missing buildings once after a partial campus response. A submitted search can check up to two remaining buildings individually. A failed campus request with more than two buildings pending gets one staggered retry through the dated endpoint, within a 4.7-second campus request budget. Background preloads skip fallback requests. Larger gaps stay unverified until you retry. The browser allows six seconds per individual request and fifteen seconds for the full search. Unverified rooms are excluded.
 
 ## Data
 
@@ -33,9 +33,17 @@ The private [prepare-week schedule](vercel.json) runs daily at 6 a.m. in `Americ
 
 Vercel Runtime Cache shares complete results across requests and deployments. Local development uses the SDK's in-memory fallback. Today’s schedules expire within five minutes. Future schedules expire 24 hours after collection starts or at the start of the requested date in Pacific time, whichever comes first. This applies to campus snapshots and individual buildings. For example, a schedule collected at 6 a.m. for tomorrow expires at midnight. The first search for that date after midnight uses the five-minute policy.
 
-The morning job refreshes the next seven dates even if a previous snapshot is still valid. The CDN checks shared storage at least once per five minutes of continuous traffic. The browser checks the selected date and absolute deadline. Reusing a schedule never extends its lifetime.
+The morning job refreshes the next seven dates even if a previous snapshot is still valid, except when it was collected within the last minute. The CDN checks shared storage at least once per five minutes of continuous traffic. The browser checks the selected date and absolute deadline. Reusing a schedule never extends its lifetime.
 
 [Scheduled GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can run late and are disabled after 60 days of inactivity on a public repository. If needed, re-enable or run the workflow in the repository's Actions tab. A request after expiry rebuilds the snapshot on demand. To measure a visitor's first search, use a new tab and submit as soon as the directory is ready. Check `/api/today` for the date, deadline, and building count.
+
+### Coordinating refreshes
+
+In production, the Python functions use [Vercel Queues](https://vercel.com/docs/queues/python-sdk) in `sfo1` with the built-in Vercel identity. No external database, custom credentials or separate consumer deployment is required. A fresh day bypasses the queue. The individual building route also reads a valid full-day snapshot first and keeps its original expiry.
+
+On a miss, scheduled and interactive requests publish the same idempotent message for the date. Today and future dates have separate topic names so a forecast never blocks the first refresh after Pacific midnight. The queue deduplicates messages for their 60-second retention period. Requests poll as one consumer group. Only the holder of the 15-second delivery lease rechecks and rebuilds the schedule. Other processes reuse a still-valid copy or briefly wait for the result. Successful publication acknowledges the message. A failed worker leaves the message eligible for redelivery. A worker that has lost its lease discards its result.
+
+A separate three-second recovery entry lets waiting requests share any verified rows after a partial refresh. It never replaces the full snapshot. If coordination is unavailable, the server returns available verified data or a retryable failure. It does not start independent full-campus fetches. Local development uses the per-date process locks and in-memory storage. The optional Vercel queue development server can be used for multi-process tests with a shared test cache.
 
 ## Search and directory pages
 

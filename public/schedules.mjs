@@ -1,4 +1,5 @@
 const MAX_REQUESTS=5, REQUEST_MS=6000, MAX_ENTRIES=256;
+const MAX_FALLBACK=2, CAMPUS_MS=4700;
 const DAY_MS=24*60*60*1000, TODAY_MS=5*60*1000, WEEK_MS=7*DAY_MS;
 export const SEARCH_MS=15000;
 
@@ -34,7 +35,6 @@ export class Schedules {
   cache=new Map();
   active=new Map();
   waiting=[];
-  nextBundle=new Map();
 
   constructor(today){
     this.today=today;
@@ -43,7 +43,6 @@ export class Schedules {
   updateToday(today){
     if(this.today===today) return;
     this.today=today;
-    this.nextBundle.clear();
     // Drop the previous forecast when the date becomes today, even after tab sleep.
     for(const key of this.cache.keys()){
       if(key.split('/')[0]<=today) this.cache.delete(key);
@@ -100,7 +99,7 @@ export class Schedules {
     const start=()=>{
       if(!onResult) this.deadline=setTimeout(()=>this.stop(),SEARCH_MS);
       const url=this.bundleURL(day);
-      if(url && !this.active.size && Date.now()>=(this.nextBundle.get(day)||0)){
+      if(url && !this.active.size){
         this.bundle=new AbortController();
         return this.requestDay(day,url,this.bundle);
       }
@@ -111,24 +110,44 @@ export class Schedules {
     this.delay=setTimeout(start,300);
   }
 
-  async requestDay(day,url,controller){
-    const result=await fetchJSON(url,controller,'auto',4000);
-    if(this.bundle!==controller) return;
-    this.bundle=null;
+  acceptDay(day,result){
     const body=result?.data;
     const now=Date.now();
     const expires=result && Math.min(expiry(result.headers,day,this.today),Number(body?.expires)*1000);
-    // A failed or expired snapshot falls back to individual building requests.
-    this.nextBundle.set(day,now+30000);
-    if(body?.date===day && expires>now && body.buildings && typeof body.buildings==='object'){
-      for(const [code,rows] of Object.entries(body.buildings)){
-        if(validSchedule(rows)) this.remember(day,code,rows,expires);
-      }
-      this.nextBundle.set(day,expires);
+    if(body?.date!==day || !(expires>now) || !body.buildings || typeof body.buildings!=='object') return false;
+    for(const [code,rows] of Object.entries(body.buildings)){
+      if(validSchedule(rows)) this.remember(day,code,rows,expires);
     }
+    const count=this.waiting.length;
     this.waiting=this.waiting.filter(code=>!this.get(day,code));
-    // Render all cached rows together. The caller recomputes any missing codes.
-    if(this.onResult) this.onResult();
+    return this.waiting.length<count;
+  }
+
+  async requestDay(day,url,controller){
+    const end=Date.now()+CAMPUS_MS;
+    const result=await fetchJSON(url,controller,'auto',3800);
+    if(this.bundle!==controller) return;
+    const usable=this.acceptDay(day,result);
+    // A complete outage gets one staggered campus retry. The dated endpoint
+    // also covers today if the short /api/today route is unavailable.
+    if(!usable && this.onResult && this.waiting.length>MAX_FALLBACK){
+      await new Promise(resolve=>setTimeout(resolve,150+Math.random()*200));
+      if(this.bundle!==controller) return;
+      const remaining=end-Date.now();
+      if(this.onResult && remaining>0){
+        const retry=await fetchJSON('/api/day?date='+encodeURIComponent(day),controller,'auto',remaining,'reload');
+        if(this.bundle!==controller) return;
+        this.acceptDay(day,retry);
+      }
+    }
+    // The server has already retried partial results. Never launch a wave of
+    // building requests from a preload or when many buildings are missing.
+    const unavailable=(!this.onResult || this.waiting.length>MAX_FALLBACK) ? this.waiting.splice(0) : [];
+    // Keep the bundle active through the synchronous render so recomputing
+    // pending rooms cannot recursively start a new campus request.
+    if(this.onResult) this.onResult(undefined,undefined,unavailable);
+    if(this.bundle!==controller) return;
+    this.bundle=null;
     this.pump();
   }
 

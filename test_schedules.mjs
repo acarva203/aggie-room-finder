@@ -279,3 +279,86 @@ test('individual lookups retry a stale response once and never display expired s
   assert.equal(results.get('B'),null);
   assert.equal(queue.get(selected,'B'),undefined);
 });
+
+test('100 tabs make one staggered retry each on outage, without a building storm',async t=>{
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url);
+    return new Response(null,{status:503});
+  });
+  const queues=Array.from({length:100},()=>new Schedules(day));
+  let failures=0;
+  await Promise.all(queues.map(q=>q.load(day,campusCodes,(code,data,missing)=>{
+    assert.deepEqual(missing,campusCodes);
+    failures++;
+  })));
+  assert.equal(failures,100);
+  assert.equal(calls.length,200);
+  assert.equal(calls.filter(url=>url==='/api/today').length,100);
+  assert.equal(calls.filter(url=>url==='/api/day?date='+day).length,100);
+  assert.ok(queues.every(q=>!q.cache.size && !q.active.size && !q.waiting.length));
+});
+
+test('one retry can recover the whole day and supports a synchronous render',async t=>{
+  const q=new Schedules(day);
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url);
+    return url==='/api/today' ? new Response(null,{status:503}) : snapshot(fullCampus(rows));
+  });
+  const render=()=>{
+    const pending=campusCodes.filter(code=>!q.get(day,code));
+    if(pending.length) q.load(day,pending,render);
+    else q.stop();
+  };
+  await q.load(day,campusCodes,render);
+  assert.equal(calls.length,2);
+  assert.equal(q.cache.size,29);
+  assert.equal(q.bundle,null);
+});
+
+test('large gaps remain unverified and can be retried without 10 building requests',async t=>{
+  const q=new Schedules(day);
+  const calls=[];
+  let failed;
+  const partial=Object.fromEntries(campusCodes.slice(0,19).map(code=>[code,rows]));
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url);
+    return snapshot(calls.length===1?partial:fullCampus(rows));
+  });
+  await q.load(day,campusCodes,(code,data,missing)=>{failed=missing});
+  assert.deepEqual(failed,campusCodes.slice(19));
+  assert.equal(q.cache.size,19);
+  assert.equal(calls.length,1);
+  await q.load(day,campusCodes,()=>{});
+  assert.equal(q.cache.size,29);
+  assert.deepEqual(calls,['/api/today','/api/today']);
+});
+
+test('failed preloads do not retry or issue building lookups',async t=>{
+  const q=new Schedules(day);
+  let requests=0;
+  t.mock.method(globalThis,'fetch',async()=>{
+    requests++;
+    return new Response(null,{status:503});
+  });
+  await q.load(day,campusCodes);
+  assert.equal(requests,1);
+  assert.equal(q.active.size,0);
+  assert.equal(q.waiting.length,0);
+});
+
+test('changing dates during retry backoff cancels the retry',async t=>{
+  const q=new Schedules(day);
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url);
+    return url==='/api/today'?new Response(null,{status:503}):snapshot(fullCampus(rows),'2027-01-07');
+  });
+  const original=q.load(day,campusCodes,()=>assert.fail('discarded search rendered'));
+  await setImmediate();
+  await q.load('2027-01-07',campusCodes,()=>{});
+  await original;
+  assert.deepEqual(calls,['/api/today','/api/day?date=2027-01-07']);
+  assert.equal(q.cache.size,29);
+});
