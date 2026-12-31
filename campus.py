@@ -5,14 +5,12 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from urllib.parse import parse_qs, urlsplit
-from zoneinfo import ZoneInfo
 
 import httpx2
 from vercel.cache import get_cache
 
-from server import CES, CES_HEADERS, CODES, FRESH_SECONDS, ces_fields, limit, parse
+from server import CES, CES_HEADERS, CODES, PACIFIC, ces_fields, limit, parse, schedule_deadline
 
-PACIFIC = ZoneInfo('America/Los_Angeles')
 shared = get_cache(namespace='aggie-room-finder-v1')
 refresh_lock = threading.Lock()
 REFRESH_EARLY = 60
@@ -53,17 +51,16 @@ def snapshot(day=None, *, preparing=False):
         if not today <= day <= today + timedelta(days=DAYS_AHEAD):
             raise ValueError("Date outside the rolling schedule window")
         key = day.isoformat()
+        expires = schedule_deadline(day, now)
         cached = shared.get(key)
         if cached and (cached['date'] != key or cached['buildings'].keys() != CODES
-                       or cached['expires'] > now + FRESH_SECONDS):
+                       or cached['expires'] > expires):
             cached = None
-        if cached and cached['expires'] > time.time() + REFRESH_EARLY:
+        # The morning run refreshes even dates looked up the previous evening.
+        force_morning_update = preparing and day > today
+        if not force_morning_update and cached and cached['expires'] > time.time() + REFRESH_EARLY:
             return cached
 
-        # Age from the start of the fetch. Neither a deployment nor a cache
-        # hit resets this deadline. Pacific midnight ends the snapshot early.
-        midnight = datetime.combine(day + timedelta(days=1), datetime.min.time(), PACIFIC)
-        expires = min(now + FRESH_SECONDS, int(midnight.timestamp()))
         buildings = fetch_campus(day)
         if preparing and buildings and buildings.keys() != CODES:
             buildings.update(fetch_campus(day, CODES - buildings.keys()))
@@ -108,7 +105,10 @@ def serve_day(handler):
 
 
 def serve_today(handler):
-    serve_snapshot(handler, snapshot())
+    # Scheduled checks can wait for a second attempt at any missing buildings.
+    # Visitors get partial results promptly and the browser checks the gaps.
+    preparing = handler.headers.get('X-Prepare-Schedules') == '1'
+    serve_snapshot(handler, snapshot(preparing=preparing))
 
 
 def serve_snapshot(handler, data):
@@ -123,10 +123,12 @@ def serve_snapshot(handler, data):
     handler.send_header('Content-Length', str(len(body)))
     handler.send_header('X-Schedule-Expires', str(data['expires']))
     if data['buildings'].keys() == CODES and remaining > REFRESH_EARLY:
-        # Revalidate on traffic in the last minute, always within five minutes.
+        # Revalidate the edge against shared storage so a morning refresh
+        # reaches new visitors without another round of campus lookups.
+        edge = min(remaining - REFRESH_EARLY, 240)
         handler.send_header('Cache-Control', 'public, max-age=0, must-revalidate')
         handler.send_header('Vercel-CDN-Cache-Control',
-                            f'public, s-maxage={remaining-REFRESH_EARLY}, '
+                            f'public, s-maxage={edge}, '
                             f'stale-while-revalidate={REFRESH_EARLY-5}')
     else:
         handler.send_header('Cache-Control', 'no-store')

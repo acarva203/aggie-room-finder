@@ -1,5 +1,5 @@
 const MAX_REQUESTS=5, REQUEST_MS=6000, MAX_ENTRIES=256;
-const WEEK_MS=7*86400000;
+const DAY_MS=24*60*60*1000, TODAY_MS=5*60*1000, WEEK_MS=7*DAY_MS;
 export const SEARCH_MS=15000;
 
 export async function fetchJSON(url, controller=new AbortController(), priority='auto', timeout=REQUEST_MS, cache='default'){
@@ -16,12 +16,13 @@ export async function fetchJSON(url, controller=new AbortController(), priority=
 }
 
 // A day covers every start/end time. Keep the origin's expiry across cache hits.
-function expiry(headers){
+function expiry(headers,day,today){
   const now=Date.now();
   const deadline=Number(headers.get('X-Schedule-Expires'))*1000;
   const serverTime=Date.parse(headers.get('Date')) || 0;
   const age=Number(headers.get('Age'))*1000;
-  return now+Math.min(300000,deadline-Math.max(now,serverTime+age));
+  const lifetime=today && day>today ? DAY_MS : TODAY_MS;
+  return now+Math.min(lifetime,deadline-Math.max(now,serverTime+age));
 }
 
 function validSchedule(data){
@@ -37,6 +38,16 @@ export class Schedules {
 
   constructor(today){
     this.today=today;
+  }
+
+  updateToday(today){
+    if(this.today===today) return;
+    this.today=today;
+    this.nextBundle.clear();
+    // Drop the previous forecast when the date becomes today, even after tab sleep.
+    for(const key of this.cache.keys()){
+      if(key.split('/')[0]<=today) this.cache.delete(key);
+    }
   }
 
   bundleURL(day){
@@ -106,7 +117,7 @@ export class Schedules {
     this.bundle=null;
     const body=result?.data;
     const now=Date.now();
-    const expires=result && Math.min(expiry(result.headers),Number(body?.expires)*1000);
+    const expires=result && Math.min(expiry(result.headers,day,this.today),Number(body?.expires)*1000);
     // A failed or expired snapshot falls back to individual building requests.
     this.nextBundle.set(day,now+30000);
     if(body?.date===day && expires>now && body.buildings && typeof body.buildings==='object'){
@@ -138,13 +149,13 @@ export class Schedules {
     let result=await fetchJSON(url,controller,priority);
     if(this.active.get(code)!==controller) return;
     // A response can cross its deadline in flight. Retry once, then exclude it.
-    if(result && !(expiry(result.headers)>Date.now())){
+    if(result && !(expiry(result.headers,day,this.today)>Date.now())){
       result=await fetchJSON(url,controller,priority,REQUEST_MS,'reload');
     }
     if(this.active.get(code)!==controller) return;
     this.active.delete(code);
     const data=result?.data;
-    const expires=result && expiry(result.headers);
+    const expires=result && expiry(result.headers,day,this.today);
     const valid=validSchedule(data) && expires>Date.now();
     if(valid) this.remember(day,code,data,expires);
     if(this.onResult) this.onResult(code,valid?data:null);

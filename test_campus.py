@@ -92,7 +92,8 @@ class CampusTests(unittest.TestCase):
         self.assertEqual(fetch.call_args_list, [call(d) for d in days])
         self.assertEqual([c.args[0] for c in self.shared.set.call_args_list],
                          [d.isoformat() for d in days])
-        self.assertTrue(all(c.args[2] == {'ttl':300} for c in self.shared.set.call_args_list))
+        deadlines = [c.args[2]['ttl'] for c in self.shared.set.call_args_list]
+        self.assertEqual(deadlines, [18*3600] + [86400]*6)
 
     @patch('campus.fetch_campus')
     def test_retry_only_missing_buildings_and_continue_past_failure(self, fetch):
@@ -110,12 +111,12 @@ class CampusTests(unittest.TestCase):
         fetch.return_value = {'A':self.rows,'B':self.rows}
         morning = campus.snapshot(day, preparing=True)
         self.shared.get.return_value = morning
-        self.clock.return_value += 30
+        self.clock.return_value += 3600
         handler = Mock(path='/api/day?date=2027-01-12', wfile=io.BytesIO())
         campus.serve_day(handler)
         self.assertEqual(json.loads(handler.wfile.getvalue()), morning)
         fetch.assert_called_once_with(day)
-        self.clock.return_value += 270
+        self.clock.return_value += 23*3600
         busy = {'1060':'0'*76}
         fetch.return_value = {'A':busy,'B':self.rows}
         handler.wfile = io.BytesIO()
@@ -123,7 +124,44 @@ class CampusTests(unittest.TestCase):
         updated = json.loads(handler.wfile.getvalue())
         self.assertEqual(updated['buildings']['A'], busy)
         self.assertEqual(fetch.call_count, 2)
-        self.assertEqual(updated['expires'], morning['expires']+300)
+        self.assertEqual(updated['expires'], morning['expires']+86400)
+
+    @patch('campus.fetch_campus')
+    def test_forecast_expires_at_start_of_requested_pacific_day(self, fetch):
+        midnight = int(datetime(2027,7,2,tzinfo=campus.PACIFIC).timestamp())
+        self.clock.return_value = midnight-8*3600
+        fetch.return_value = {'A':self.rows,'B':self.rows}
+        forecast = campus.snapshot(date(2027,7,2))
+        self.assertEqual(forecast['expires'], midnight)
+        self.shared.get.return_value = forecast
+        self.clock.return_value = midnight
+        today = campus.snapshot()
+        self.assertEqual(today['expires'], midnight+300)
+        self.assertEqual(fetch.call_count, 2)
+
+    @patch('campus.fetch_campus')
+    def test_morning_preparation_refreshes_an_evening_snapshot(self, fetch):
+        fetch.return_value = {'A':self.rows,'B':self.rows}
+        day = date(2027,1,10)
+        self.shared.get.return_value = campus.snapshot(day)
+        self.clock.return_value += 16*3600
+        refreshed = campus.snapshot(day, preparing=True)
+        self.assertEqual(refreshed['expires'], self.clock.return_value+86400)
+        self.assertEqual(fetch.call_count, 2)
+
+    @patch('campus.fetch_campus')
+    def test_scheduled_today_check_retries_only_missing_buildings(self, fetch):
+        fetch.side_effect = [{'A':self.rows}, {'B':self.rows}]
+        handler = Mock(headers={'X-Prepare-Schedules':'1'}, wfile=io.BytesIO())
+        campus.serve_today(handler)
+        data = json.loads(handler.wfile.getvalue())
+        self.assertEqual(data['expires'], self.now+300)
+        self.assertEqual(set(data['buildings']), {'A','B'})
+        self.assertEqual(fetch.call_args_list[-1], call(date(2027,1,6), {'B'}))
+        self.shared.get.return_value = data
+        self.clock.return_value += 90
+        campus.serve_today(handler)
+        self.assertEqual(fetch.call_count, 2)
 
     @patch('campus.fetch_campus')
     def test_invalid_and_out_of_range_queries_do_not_fetch(self, fetch):

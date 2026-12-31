@@ -2,8 +2,8 @@ import gzip
 import json
 import unittest
 from unittest.mock import patch
-from datetime import date
-from server import cache, parse, schedule_response
+from datetime import date, datetime
+from server import PACIFIC, cache, parse, schedule_response
 day=date(2027,1,6)
 def sample(name='1060 BAINER',length=76):
     header='January 6, 2027 5<br>&nbsp;am<tr class="dataRows"><a href="#">'+name+'</a>'
@@ -36,19 +36,17 @@ class ScheduleTests(unittest.TestCase):
 
     @patch.dict(cache, clear=True)
     @patch('server.urllib.request.urlopen')
-    @patch('server.time.monotonic')
     @patch('server.time.time')
-    def test_reuse_does_not_extend_freshness(self, clock, now, request):
+    def test_reuse_does_not_extend_freshness(self, clock, request):
         request.return_value.__enter__.return_value.headers = {}
         request.return_value.__enter__.return_value.read.return_value = sample().encode()
-        now.return_value = 0
-        clock.return_value = 1000
+        start = int(datetime(2027,1,6,12,tzinfo=PACIFIC).timestamp())
+        clock.return_value = start
         body, policy, expires = schedule_response('BAINER', day)
-        self.assertEqual(expires, 1300)
+        self.assertEqual(expires, start+300)
         self.assertEqual(json.loads(body), {'1060': '1000'*19})
         self.assertIn('max-age=60, s-maxage=240', policy)
-        now.return_value = 289.2
-        clock.return_value = 1289.2
+        clock.return_value = start+289.2
         same, policy, reused_expires = schedule_response('BAINER', day)
         self.assertLessEqual(reused_expires, expires)
         self.assertGreater(reused_expires, clock.return_value)
@@ -58,6 +56,43 @@ class ScheduleTests(unittest.TestCase):
         request.side_effect = TimeoutError()
         with self.assertRaises(TimeoutError):
             schedule_response('BAINER', date(2027,1,7))
-        now.return_value = 300
+        clock.return_value = start+300
         with self.assertRaises(TimeoutError):
             schedule_response('BAINER', day)
+
+    @patch.dict(cache, clear=True)
+    @patch('server.urllib.request.urlopen')
+    @patch('server.time.time')
+    def test_future_building_lasts_24_hours_without_sliding(self, clock, request):
+        start = int(datetime(2026,12,15,8,tzinfo=PACIFIC).timestamp())
+        clock.return_value = start
+        response = request.return_value.__enter__.return_value
+        response.headers = {}
+        response.read.return_value = sample().encode()
+        body, policy, expires = schedule_response('BAINER', day)
+        self.assertEqual(expires, start+86400)
+        self.assertIn('max-age=60, s-maxage=86340', policy)
+        clock.return_value += 86399
+        same, _, reused = schedule_response('BAINER', day)
+        self.assertEqual((same, reused), (body, expires))
+        request.assert_called_once()
+        clock.return_value = expires
+        self.assertEqual(schedule_response('BAINER', day)[2], expires+86400)
+        self.assertEqual(request.call_count, 2)
+
+    @patch.dict(cache, clear=True)
+    @patch('server.urllib.request.urlopen')
+    @patch('server.time.time')
+    def test_forecast_cannot_be_reused_after_pacific_midnight(self, clock, request):
+        midnight = int(datetime(2027,1,6,tzinfo=PACIFIC).timestamp())
+        clock.return_value = midnight-3600
+        response = request.return_value.__enter__.return_value
+        response.headers = {}
+        response.read.return_value = sample().encode()
+        self.assertEqual(schedule_response('BAINER', day)[2], midnight)
+        clock.return_value = midnight
+        response.read.return_value = sample().replace('space-white','space-red').encode()
+        body, _, expires = schedule_response('BAINER', day)
+        self.assertEqual(json.loads(body)['1060'], '0'*76)
+        self.assertEqual(expires, midnight+300)
+        self.assertEqual(request.call_count, 2)

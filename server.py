@@ -1,9 +1,10 @@
 import gzip, json, re, urllib.request, time, threading, os, zlib
-from datetime import date
+from datetime import date, datetime, timedelta
 from html import unescape
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, parse_qs
+from zoneinfo import ZoneInfo
 
 PUBLIC = Path(__file__).resolve().parent / 'public'
 CODES = {r['code'] for r in json.loads((PUBLIC/'rooms.json').read_text()) if r['code']}
@@ -11,7 +12,9 @@ CES = 'https://ces-apps.ucdavis.edu/Public/plan/space/spaceAvail2.cfm'
 cache = {}
 locks = {code: threading.Lock() for code in CODES}
 limit = threading.Semaphore(5)
-FRESH_SECONDS = 300
+PACIFIC = ZoneInfo('America/Los_Angeles')
+TODAY_SECONDS = 5 * 60
+FUTURE_SECONDS = 24 * 60 * 60
 CES_HEADERS = {
     "User-Agent":"OpenSeat/1.0 (UC Davis classroom directory)",
     "Accept-Encoding":"gzip",
@@ -19,6 +22,16 @@ CES_HEADERS = {
 
 def ces_fields(code, day):
     return dict(bldgid=code,roomid='',date=day.strftime('%Y%m%d'),getDate=day.strftime('%m/%d/%Y'))
+
+def schedule_deadline(day, now):
+    """Never reuse a forecast once its date becomes today in Davis."""
+    today = datetime.fromtimestamp(now, PACIFIC).date()
+    if day > today:
+        lifetime, cutoff = FUTURE_SECONDS, day
+    else:
+        lifetime, cutoff = TODAY_SECONDS, today + timedelta(days=1)
+    midnight = datetime.combine(cutoff, datetime.min.time(), PACIFIC)
+    return min(int(now) + lifetime, int(midnight.timestamp()))
 
 def parse(html, day):
     stamp = f"{day:%B} {day.day}, {day.year}"
@@ -43,13 +56,13 @@ def parse(html, day):
     return rows
 
 def schedule(code,day):
-    """Return a full day's slots and their remaining freshness in seconds."""
+    """Return a full day's slots and their original absolute expiry."""
     with locks[code]:
-        old = cache.get(code)
-        if old and old[0]==day:
-            remaining = int(FRESH_SECONDS - (time.monotonic() - old[1]))
-            if remaining > 0:
-                return old[2], remaining
+        now = time.time()
+        expires = schedule_deadline(day, now)
+        old = cache.get(code, {}).get(day)
+        if old and now < old[1] <= expires:
+            return old
         body=urlencode(ces_fields(code,day))
         with limit:
             req=urllib.request.Request(CES,body.encode(),headers=CES_HEADERS)
@@ -61,17 +74,25 @@ def schedule(code,day):
                     except (OSError, EOFError, zlib.error) as exc:
                         raise ValueError('Invalid compressed schedule') from exc
         rows=parse(raw.decode(errors='replace'),day)
-        cache[code]=(day,time.monotonic(),rows)
-        return rows, FRESH_SECONDS
+        if expires <= time.time():
+            raise ValueError('Schedule expired during lookup')
+        # Keep a bounded set per building so checking tomorrow cannot evict today.
+        days = cache.setdefault(code, {})
+        days.pop(day, None)
+        days[day] = (rows, expires)
+        if len(days) > 8:
+            del days[next(iter(days))]
+        return rows, expires
 
 def schedule_response(code, day):
-    rows, remaining = schedule(code, day)
+    rows, expires = schedule(code, day)
+    remaining = max(0, int(expires - time.time()))
     # Reserve up to a minute for repeat lookups in the browser, even if the
     # edge cache serves its last fresh copy just before it expires.
     browser = min(60, remaining)
     policy = f'public, max-age={browser}, s-maxage={remaining - browser}, must-revalidate'
     # Keep the original deadline when a browser or CDN replays this response.
-    return json.dumps(rows).encode(), policy, int(time.time()) + remaining
+    return json.dumps(rows).encode(), policy, expires
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):

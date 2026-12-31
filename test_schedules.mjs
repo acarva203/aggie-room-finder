@@ -98,7 +98,7 @@ test('failed or unreadable preloads can be retried on submit',async t=>{
 });
 
 function snapshot(buildings, date=day, expires=Math.floor(Date.now()/1000)+300){
-  return response({date,expires,buildings});
+  return response({date,expires,buildings},{'X-Schedule-Expires':String(expires)});
 }
 
 test('today uses one immediate request and a single render for all buildings',async t=>{
@@ -197,16 +197,16 @@ test('the rolling week shares one request per day across a DST change',async t=>
   queue.stop();
 });
 
-test('a future search rechecks at five minutes and replaces a newly booked room',async t=>{
+test('future snapshots remain usable past five minutes and expire at 24 hours',async t=>{
   const queue=new Schedules(day);
   const selected='2027-01-13';
   let now=Date.UTC(2027,0,6,14);
   t.mock.method(Date,'now',()=>now);
   const booked={'1060':'0'.repeat(76)};
   let calls=0;
-  t.mock.method(globalThis,'fetch',async ()=>snapshot(fullCampus(++calls===1?rows:booked),selected));
+  t.mock.method(globalThis,'fetch',async ()=>snapshot(fullCampus(++calls===1?rows:booked),selected,now/1000+86400));
   await queue.load(selected,campusCodes,()=>{});
-  now+=299999;
+  now+=86400000-1;
   await queue.load(selected,campusCodes,()=>{});
   assert.equal(calls,1);
   assert.deepEqual(queue.get(selected,'B0'),rows);
@@ -215,6 +215,50 @@ test('a future search rechecks at five minutes and replaces a newly booked room'
   await queue.load(selected,campusCodes,()=>{});
   assert.deepEqual(queue.get(selected,'B0'),booked);
   assert.equal(calls,2);
+});
+
+test('today has a five-minute ceiling even when a header permits a day',async t=>{
+  const queue=new Schedules(day);
+  let now=Date.UTC(2027,0,6,14);
+  t.mock.method(Date,'now',()=>now);
+  t.mock.method(globalThis,'fetch',async ()=>snapshot(fullCampus(rows),day,now/1000+86400));
+  await queue.load(day,campusCodes,()=>{});
+  now+=299999;
+  assert.deepEqual(queue.get(day,'B0'),rows);
+  now++;
+  assert.equal(queue.get(day,'B0'),undefined);
+});
+
+test('a new Pacific date discards its forecast while later dates stay cached',async t=>{
+  const queue=new Schedules(day);
+  const tomorrow='2027-01-07',later='2027-01-08';
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url);
+    const selected=url==='/api/today'?tomorrow:url.split('=')[1];
+    return snapshot(fullCampus(rows),selected,Math.floor(Date.now()/1000)+86400);
+  });
+  await queue.load(tomorrow,campusCodes,()=>{});
+  await queue.load(later,campusCodes,()=>{});
+  queue.updateToday(tomorrow);
+  assert.equal(queue.get(tomorrow,'B0'),undefined);
+  assert.deepEqual(queue.get(later,'B0'),rows);
+  await queue.load(tomorrow,campusCodes,()=>{});
+  assert.equal(calls.at(-1),'/api/today');
+});
+
+test('an individual future building keeps its original deadline across cache hits',async t=>{
+  const queue=new Schedules(day);
+  let now=Date.UTC(2027,0,6,14);
+  const expires=now/1000+60000;
+  t.mock.method(Date,'now',()=>now);
+  t.mock.method(globalThis,'fetch',async ()=>response(rows,{'X-Schedule-Expires':String(expires)}));
+  queue.load('2027-01-18',['A'],()=>{});
+  await setImmediate();
+  now+=59999999;
+  assert.deepEqual(queue.get('2027-01-18','A'),rows);
+  now++;
+  assert.equal(queue.get('2027-01-18','A'),undefined);
 });
 
 test('individual lookups retry a stale response once and never display expired slots',async t=>{

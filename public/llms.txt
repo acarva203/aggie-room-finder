@@ -2,7 +2,7 @@
 
 > Students can use Aggie Room Finder to look up UC Davis classroom availability for studying or group meetings. This independent tool shows scheduled gaps at the University of California, Davis. It lets students filter by date, time, building, capacity and seating type.
 
-All times are Pacific. Availability is based on published schedules in 15-minute intervals. Schedules may be cached for five minutes. A gap does not guarantee access, actual vacancy or a reservation. Rooms with unverified schedules are excluded from availability results. The directory alone cannot answer which rooms are free right now.
+All times are Pacific. Availability is based on published schedules in 15-minute intervals. Today's schedules may be up to five minutes old. Future schedules may be up to 24 hours old. Check again on the day of your visit. A gap does not guarantee access, actual vacancy or a reservation. Rooms with unverified schedules are excluded from availability results. The directory alone cannot answer which rooms are free right now.
 
 ## Find a classroom
 

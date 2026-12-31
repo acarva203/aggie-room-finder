@@ -9,8 +9,8 @@ $('day').value=$('day').min=schedules.today;
 function updateToday(){
   const today=pacific.format(new Date());
   if(today===schedules.today) return false;
-  schedules.today=$('day').min=today;
-  schedules.nextBundle.clear();
+  schedules.updateToday(today);
+  $('day').min=today;
   // A tab left open overnight must not label yesterday as today.
   if($('day').value && $('day').value<today){
     $('day').value=today;
@@ -151,6 +151,7 @@ function render(){
     }
     if(!pending.length && failed.length) status+=' Some schedules didn’t load.';
     else if(!count&&!pending.length) status+=' Try a different time or change filters.';
+    if(!pending.length && run.day>schedules.today) status+=' · Future schedules may be up to 24 hours old.';
   }
   $('status').textContent=status;
   $('retry').hidden=!!pending.length || !failed.length;
