@@ -3,12 +3,16 @@ import os
 import random
 import time
 
+from vercel.cache import get_cache
 from vercel.queue import ALL_DEPLOYMENTS, DuplicateIdempotencyKeyError, QueueError
 from vercel.queue.sync import QueueClient
 
 
 LEASE_SECONDS = 15
 RETRY_SECONDS = 3
+# Only the last completed refresh time lives here. It must outlive the
+# snapshot so an expired day can start a new publish without a clock race.
+generations = get_cache(namespace='aggie-room-finder-refresh')
 
 
 def _report(error):
@@ -28,34 +32,38 @@ def coordinate(day, today, read, rebuild, *, preparing=False):
     # date's work. A forecast's idempotency window must not cross midnight.
     phase = 'today' if day == today else 'future'
     topic = f'room-refresh-{phase}-{day.isoformat()}'
+    generation = generations.get(topic) or 'initial'
+    key = f'{topic}-{generation}'
     queue = QueueClient(region='sfo1', deployment=ALL_DEPLOYMENTS, timeout=1.5)
     deadline = time.monotonic() + (5.5 if preparing else 3.5)
     try:
         try:
-            queue.send(topic, {'date': day.isoformat()}, idempotency_key=topic, retention=60)
+            sent = queue.send(topic, {'date': day.isoformat()}, idempotency_key=key, retention=60)
+            state = 'published' if sent else 'deferred'
         except DuplicateIdempotencyKeyError:
-            pass
+            state = 'duplicate'
         # Sending a message does not grant ownership. Only one competing
         # consumer can receive the deduplicated request during its lease.
         attempt = 0
         while time.monotonic() < deadline:
-            if attempt in (0, 1, 3, 6):
+            if attempt == 1 or attempt % 3 == 0:
                 start = time.monotonic()
                 for delivery in queue.poll(topic, 'refresh', limit=1, lease_duration=LEASE_SECONDS):
                     message = delivery.accept()
-                    return _run_owner(queue, message, start, read, rebuild)
+                    return _run_owner(queue, topic, message, start, read, rebuild)
             cached, needed = read()
             if not needed or (cached and not preparing):
                 return cached
             time.sleep(min(.08 * 1.6 ** attempt, .45) * random.uniform(.8, 1.2))
             attempt += 1
+        print(f'No refresh delivery for {day} (publish {state}, generation {generation})', flush=True)
     except (QueueError, OSError) as error:
         _report(error)
     # A coordinator failure must not turn every waiting server into a writer.
     return read()[0]
 
 
-def _run_owner(queue, message, start, read, rebuild):
+def _run_owner(queue, topic, message, start, read, rebuild):
     def owns_lease():
         limits = (message.metadata.expires_at, message.metadata.visibility_deadline)
         return (time.monotonic() - start < LEASE_SECONDS - 2
@@ -71,6 +79,10 @@ def _run_owner(queue, message, start, read, rebuild):
             return cached
         result = rebuild(cached, owns_lease)
         done = bool(result and result is not cached and result.get('complete'))
+        if done:
+            # Acknowledge only this delivery. The next scheduled refresh is a
+            # distinct operation, even when it is for the same Pacific date.
+            generations.set(topic, result['checked'], {'ttl': 8 * 86400})
         return result
     finally:
         try:

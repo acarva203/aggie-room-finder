@@ -27,6 +27,8 @@ class CoordinationTests(unittest.TestCase):
         self.shared.get.return_value = None
         self.recovery = self.enterContext(patch('campus.recovery'))
         self.recovery.get.return_value = None
+        self.generations = self.enterContext(patch('refresh.generations'))
+        self.generations.get.return_value = None
         self.client = self.enterContext(patch('refresh.QueueClient'))
         self.queue = self.client.return_value
         self.delivery = Mock()
@@ -46,6 +48,7 @@ class CoordinationTests(unittest.TestCase):
             individual.assert_not_called()
         self.fetch.assert_not_called()
         self.client.assert_not_called()
+        self.generations.get.assert_not_called()
 
     def test_expired_snapshot_never_used_for_building(self):
         self.shared.get.return_value = self.old
@@ -59,10 +62,44 @@ class CoordinationTests(unittest.TestCase):
         self.assertEqual(campus.snapshot()['buildings'], self.full)
         self.fetch.assert_called_with(self.day, {'B'}, budget=1)
         topic = self.queue.send.call_args.args[0]
-        self.assertEqual(topic, self.queue.send.call_args.kwargs['idempotency_key'])
+        self.assertEqual(topic+'-initial', self.queue.send.call_args.kwargs['idempotency_key'])
         self.queue.poll.assert_called_once_with(topic,'refresh',limit=1,lease_duration=15)
         self.shared.set.assert_called_once()
         self.queue.acknowledge.assert_called_once_with(self.message)
+
+    def test_next_refresh_after_expiry_gets_distinct_publish_key(self):
+        versions = {}
+        self.generations.get.side_effect = versions.get
+        self.generations.set.side_effect = lambda key, value, options: versions.update({key:value})
+        first = campus.snapshot(preparing=True)
+        # The schedule itself has expired and been evicted from shared storage.
+        self.clock.return_value = first['expires'] + 1
+        self.message.metadata.expires_at += timedelta(seconds=301)
+        self.message.metadata.visibility_deadline += timedelta(seconds=301)
+        second = campus.snapshot()
+        a, b = self.queue.send.call_args_list
+        self.assertEqual(a.args[0], b.args[0])
+        self.assertNotEqual(a.kwargs['idempotency_key'], b.kwargs['idempotency_key'])
+        self.assertEqual(second['checked'], first['checked'] + 301)
+        self.assertEqual(self.queue.acknowledge.call_count, 2)
+
+    def test_scheduled_and_interactive_retries_use_one_key_across_minute(self):
+        self.generations.get.return_value = 1234
+        self.queue.send.side_effect = QueueError('offline')
+        self.clock.return_value -= 1
+        campus.snapshot(preparing=True)
+        self.clock.return_value += 2
+        campus.snapshot()
+        a, b = self.queue.send.call_args_list
+        self.assertEqual(a.kwargs['idempotency_key'], b.kwargs['idempotency_key'])
+        self.generations.set.assert_not_called()
+        self.fetch.assert_not_called()
+
+    def test_late_delivery_during_scheduled_wait_still_gets_polled(self):
+        self.queue.poll.side_effect = [[], [], [], [], [self.delivery]]
+        with patch('refresh.time.sleep'):
+            self.assertTrue(campus.snapshot(preparing=True)['complete'])
+        self.fetch.assert_called_once()
 
     def test_follower_reuses_unexpired_copy_while_owner_is_busy(self):
         self.shared.get.return_value = self.old
@@ -93,6 +130,7 @@ class CoordinationTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             campus.snapshot()
         self.queue.retry_after.assert_called_once_with(self.message, refresh.RETRY_SECONDS)
+        self.generations.set.assert_not_called()
         self.queue.acknowledge.assert_not_called()
         self.shared.set.assert_not_called()
 
@@ -104,6 +142,7 @@ class CoordinationTests(unittest.TestCase):
         self.assertIsNone(campus.snapshot())
         self.shared.set.assert_not_called()
         self.queue.acknowledge.assert_not_called()
+        self.generations.set.assert_not_called()
 
     def test_partial_handoff_expires_and_never_overwrites_full_day(self):
         self.fetch.side_effect = [{'A':self.rows},{}]
@@ -116,6 +155,7 @@ class CoordinationTests(unittest.TestCase):
         self.assertEqual(self.fetch.call_count,2)
         self.shared.set.assert_not_called()
         self.queue.retry_after.assert_called_once()
+        self.generations.set.assert_not_called()
 
     def test_scheduled_and_interactive_share_a_topic_until_midnight(self):
         tomorrow = self.day + timedelta(days=1)
