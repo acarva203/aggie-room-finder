@@ -21,18 +21,29 @@ jobs:
       - name: Warm the shared Vercel cache
         shell: bash
         run: |
-          curl --fail --silent --show-error --compressed --max-time 20 \
+          # Retry transient HTTP failures within the one-minute job budget.
+          # Let curl finish successfully before passing its response to Python.
+          curl --fail --silent --show-error --compressed \
+            --connect-timeout 5 --max-time 15 \
+            --retry 2 --retry-delay 4 --retry-max-time 30 \
             --header 'X-Prepare-Schedules: 1' \
-            --header 'Pragma: no-cache' https://aggie-room-finder.vercel.app/api/today |
-            python3 -c '
+            --header 'Pragma: no-cache' \
+            --output "$RUNNER_TEMP/today.json" \
+            https://aggie-room-finder.vercel.app/api/today
+
+          python3 - "$RUNNER_TEMP/today.json" <<'PY'
           import json, sys, time
           from datetime import datetime
           from zoneinfo import ZoneInfo
-          snapshot = json.load(sys.stdin)
+          try:
+              with open(sys.argv[1]) as body:
+                  snapshot = json.load(body)
+          except json.JSONDecodeError:
+              sys.exit("Schedule endpoint returned invalid JSON")
           today = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
           if snapshot["date"] != today or snapshot["expires"] <= time.time():
               sys.exit("No fresh schedule for the current Pacific date")
           print(today, len(snapshot["buildings"]), "buildings")
-          if len(snapshot["buildings"]) != 29:
+          if not snapshot.get("complete") or len(snapshot["buildings"]) != 29:
               sys.exit("Incomplete campus schedule after retry")
-          '
+          PY

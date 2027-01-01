@@ -27,7 +27,7 @@ The server retries missing buildings once after a partial campus response. A sub
 
 Vercel builds the `aggie-room-finder` project from this repository. Push to `main` to deploy to production. The project root contains `vercel.json`, which serves static files from `public/` and runs `/api/today`, `/api/day?date=YYYY-MM-DD` and `/api/schedule` in Northern California (`sfo1`).
 
-The [refresh workflow](.github/workflows/refresh-today.yml) requests `/api/today` every five minutes. No credentials or checkout are required. Its repository ID check prevents forks from running it against production.
+The [refresh workflow](.github/workflows/refresh-today.yml) requests `/api/today` every five minutes. It retries transient HTTP failures up to twice and checks the Pacific date, expiry and all 29 buildings after a successful response. No credentials or checkout are required. Its repository ID check prevents forks from running it against production.
 
 The private [prepare-week schedule](vercel.json) runs daily at 6 a.m. in `America/Los_Angeles` with Vercel's scheduling window. It prepares tomorrow through seven days ahead, one date at a time. Each date checks 29 buildings and retries missing buildings once after a partial response. An incomplete run is reported after all seven dates have been attempted. Use Vercel's Schedules dashboard to inspect or rerun the job.
 
@@ -41,7 +41,9 @@ The morning job refreshes the next seven dates even if a previous snapshot is st
 
 In production, the Python functions use [Vercel Queues](https://vercel.com/docs/queues/python-sdk) in `sfo1` with the built-in Vercel identity. No external database, custom credentials or separate consumer deployment is required. A fresh day bypasses the queue. The individual building route also reads a valid full-day snapshot first and keeps its original expiry.
 
-On a miss, scheduled and interactive requests publish the same idempotent message for the date. Today and future dates have separate topic names so a forecast never blocks the first refresh after Pacific midnight. The queue deduplicates messages for their 60-second retention period. Requests poll as one consumer group. Only the holder of the 15-second delivery lease rechecks and rebuilds the schedule. Other processes reuse a still-valid copy or briefly wait for the result. Successful publication acknowledges the message. A failed worker leaves the message eligible for redelivery. A worker that has lost its lease discards its result.
+On a miss, scheduled and interactive requests share a queue key for the current refresh. Today and future dates have separate topic names so a forecast never blocks the first refresh after Pacific midnight. After publishing a complete schedule, the worker records its check time separately for eight days. That timestamp gives the next refresh a distinct key after the schedule expires. It never extends the lifetime of availability data.
+
+The queue deduplicates messages for their 60-second retention period. Requests poll as one consumer group. Only the holder of the 15-second delivery lease rechecks and rebuilds the schedule. Other processes reuse a still-valid copy or briefly wait for the result. Successful publication acknowledges the message. A failed worker leaves the message eligible for redelivery. A worker that has lost its lease discards its result.
 
 A separate three-second recovery entry lets waiting requests share any verified rows after a partial refresh. It never replaces the full snapshot. If coordination is unavailable, the server returns available verified data or a retryable failure. It does not start independent full-campus fetches. Local development uses the per-date process locks and in-memory storage. The optional Vercel queue development server can be used for multi-process tests with a shared test cache.
 
