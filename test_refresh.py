@@ -1,7 +1,9 @@
 """Coordination tests use the same worker callback as the public and scheduled routes."""
 import json
 import os
+import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from unittest.mock import Mock, patch
 
@@ -49,6 +51,76 @@ class CoordinationTests(unittest.TestCase):
         self.fetch.assert_not_called()
         self.client.assert_not_called()
         self.generations.get.assert_not_called()
+
+    def test_same_day_hits_read_concurrently_without_coordination(self):
+        # Neither read can finish until the other one has started.
+        barrier = threading.Barrier(2, timeout=3)
+
+        def load(key):
+            barrier.wait()
+            return self.fresh
+
+        self.shared.get.side_effect = load
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            today = pool.submit(campus.snapshot)
+            dated = pool.submit(campus.snapshot, self.day)
+            self.assertEqual(today.result(), self.fresh)
+            self.assertEqual(dated.result(), self.fresh)
+        self.assertEqual(self.shared.get.call_count, 2)
+        self.recovery.get.assert_not_called()
+        self.client.assert_not_called()
+        self.fetch.assert_not_called()
+
+    def test_future_search_can_read_during_morning_refresh(self):
+        tomorrow = self.day + timedelta(days=1)
+        cached = dict(self.fresh, date=str(tomorrow), checked=self.clock.return_value-3600)
+        self.shared.get.return_value = cached
+        started, finish = threading.Event(), threading.Event()
+
+        def rebuild(day):
+            started.set()
+            self.assertTrue(finish.wait(5))
+            return self.full
+
+        self.fetch.side_effect = rebuild
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            job = pool.submit(campus.snapshot, tomorrow, preparing=True)
+            try:
+                self.assertTrue(started.wait(3))
+                search = pool.submit(campus.snapshot, tomorrow)
+                self.assertEqual(search.result(timeout=2), cached)
+            finally:
+                finish.set()
+            self.assertGreater(job.result()['expires'], cached['expires'])
+        self.fetch.assert_called_once_with(tomorrow)
+
+    def test_miss_rechecks_under_lock_before_contacting_queue(self):
+        self.shared.get.side_effect = [None, self.fresh]
+        self.assertEqual(campus.snapshot(), self.fresh)
+        self.client.assert_not_called()
+        self.fetch.assert_not_called()
+
+    def test_simultaneous_misses_share_one_rebuild(self):
+        # Both readers observe the miss before either can try to refresh.
+        barrier = threading.Barrier(2, timeout=3)
+        store, local = {}, threading.local()
+
+        def load(key):
+            result = store.get(key)
+            if not getattr(local, 'started', False):
+                local.started = True
+                barrier.wait()
+            return result
+
+        self.shared.get.side_effect = load
+        self.shared.set.side_effect = lambda key, data, options: store.update({key:data})
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            job = pool.submit(campus.snapshot, preparing=True)
+            search = pool.submit(campus.snapshot)
+            self.assertEqual(job.result(), search.result())
+        self.assertEqual(store[str(self.day)]['buildings'], self.full)
+        self.queue.send.assert_called_once()
+        self.fetch.assert_called_once_with(self.day)
 
     def test_expired_snapshot_never_used_for_building(self):
         self.shared.get.return_value = self.old
@@ -108,7 +180,7 @@ class CoordinationTests(unittest.TestCase):
         self.fetch.assert_not_called()
 
     def test_cold_follower_reads_published_snapshot_without_rebuilding(self):
-        self.shared.get.side_effect = [None, None, self.fresh]
+        self.shared.get.side_effect = [None, None, None, self.fresh]
         self.queue.poll.return_value = []
         with patch('refresh.time.sleep'):
             self.assertEqual(campus.snapshot(), self.fresh)
@@ -116,8 +188,9 @@ class CoordinationTests(unittest.TestCase):
         self.queue.acknowledge.assert_not_called()
 
     def test_winner_rechecks_before_fetch(self):
-        self.shared.get.side_effect = [None, self.fresh]
+        self.shared.get.side_effect = [None, None, self.fresh]
         self.assertEqual(campus.snapshot(), self.fresh)
+        self.queue.poll.assert_called_once()
         self.fetch.assert_not_called()
 
     def test_no_uncoordinated_fetch_on_queue_outage(self):

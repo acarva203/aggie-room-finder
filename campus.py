@@ -64,14 +64,25 @@ def snapshot(day=None, *, preparing=False):
         raise ValueError("Date outside the rolling schedule window")
     key = day.isoformat()
 
-    def read():
-        cached = cached_day(day)
-        now = time.time()
+    def reusable(cached, now):
         # A morning job replaces last night's copy. Coalesce repeated
         # preparations and avoid refreshing in a loop just before midnight.
         morning = preparing and day > today
-        if cached and (now - cached.get('checked', 0) < 60 or
-                       (not morning and cached['expires'] > now + REFRESH_EARLY)):
+        return cached and cached['expires'] > now and (
+            now - cached.get('checked', 0) < 60 or
+            (not morning and cached['expires'] > now + REFRESH_EARLY))
+
+    # Fresh reads can overlap, including while a morning job is running.
+    cached = cached_day(day)
+    if reusable(cached, time.time()):
+        return cached
+
+    def read():
+        # Recheck inside the date lock. Another caller may have refreshed
+        # the schedule between the first read and acquiring the lock.
+        cached = cached_day(day)
+        now = time.time()
+        if reusable(cached, now):
             return cached, False
         # Briefly share confirmed rows while retries cool down. Incomplete
         # data never replaces a full schedule or enters the CDN.

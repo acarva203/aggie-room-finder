@@ -39,7 +39,9 @@ The morning job refreshes the next seven dates even if a previous snapshot is st
 
 ### Coordinating refreshes
 
-In production, the Python functions use [Vercel Queues](https://vercel.com/docs/queues/python-sdk) in `sfo1` with the built-in Vercel identity. No external database, custom credentials or separate consumer deployment is required. A fresh day bypasses the queue. The individual building route also reads a valid full-day snapshot first and keeps its original expiry.
+In production, the Python functions use [Vercel Queues](https://vercel.com/docs/queues/python-sdk) in `sfo1` with the built-in Vercel identity. No external database, custom credentials or separate consumer deployment is required.
+
+Requests for the same date can read a fresh, complete schedule in parallel. If a refresh is due, the server takes the local lock for that date and checks the cache again before contacting the queue. A search can still use a valid forecast while the morning job prepares its replacement. Individual building lookups also use the full-day snapshot when available. Reads always preserve the original expiry.
 
 On a miss, scheduled and interactive requests share a queue key for the current refresh. Today and future dates have separate topic names so a forecast never blocks the first refresh after Pacific midnight. After publishing a complete schedule, the worker records its check time separately for eight days. That timestamp gives the next refresh a distinct key after the schedule expires. It never extends the lifetime of availability data.
 
